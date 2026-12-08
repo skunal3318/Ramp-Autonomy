@@ -19,6 +19,15 @@ off by default. `make_world.py` injects the ForceTorque system into a copy of a
 world. `run_brake_test.py` drives the robot on flat ground, brakes, and reports
 per-axle load with a standard error.
 
+The same argument also adds a contact sensor per wheel, which this test does not
+use. Those work, but not on the topic the URDF declares: gz-sim's Contact system
+ignores `<topic>`, where ForceTorque honours it, so they publish on
+`/world/<world>/model/ramp_robot/link/<wheel>_wheel_link/sensor/<wheel>_wheel_contact/contact`
+rather than `wheel_contact/<wheel>`. Verified 2026-12-08 on `ramp_world_sharp`:
+all four advertise, carry the wheel-against-ground collision pair, and publish at
+984 Hz against the declared 1000. Every shipped world already loads the Contact
+system, so nothing needs injecting for them.
+
 Per-wheel loads are summed per axle. The solver splits load unevenly left to
 right on a mass-symmetric robot resting level (111.44 N against 84.56 N), which
 cancels in the axle totals but means **per-wheel normal loads from this

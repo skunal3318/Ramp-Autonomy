@@ -454,6 +454,9 @@
         <sensor name="${prefix}_wheel_contact" type="contact">
           <always_on>true</always_on>
           <update_rate>1000</update_rate>
+          <!-- gz-sim's Contact system ignores <topic>, unlike ForceTorque above:
+               these actually publish on /world/<world>/model/ramp_robot/link/
+               ${prefix}_wheel_link/sensor/${prefix}_wheel_contact/contact -->
           <topic>wheel_contact/${prefix}</topic>
           <contact>
             <collision>${prefix}_wheel_link_collision</collision>
