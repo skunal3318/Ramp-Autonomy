@@ -531,8 +531,8 @@ Contributions are welcome - bug reports, independent reproduction, new ramp geom
 
 **New here?** The [good first issues](../../contribute) are real work, not busywork - and two
 of them need no simulator at all. The highest-value ten minutes you can spend is
-[reporting the real-time factor your machine sustains](../../issues/1). Measurements from other machines help establish how often the
-construction site clears the guard's floor across different hardware.
+[reporting the real-time factor your machine sustains](../../issues/1): the construction site cleared the guard's floor ten times out of ten on
+one laptop, and how often it clears on other hardware is still unknown.
 
 **Have a real robot and a ramp?** See [the sim-to-real collaboration request](../../issues/11). That is the single biggest gap in this project,
 and it is not one I can close in simulation. [docs/hardware-test-plan.md](docs/hardware-test-plan.md) sets out what a first session
