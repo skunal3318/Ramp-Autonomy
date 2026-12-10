@@ -11,7 +11,7 @@ on `construction_site.sdf`, one full round trip: gate -> laydown -> up the ramp 
 | | video | data | result |
 |---|---|---|---|
 | **Loaded** (100 kg, +0.1 m CG) | `round_trip_loaded/round_trip_loaded.mp4` (6.6 min, 1280x720, 20 fps) | `round_trip_loaded/data/` | all 4 legs ok, no abort; leg-3 verification 107%; 21 HALT events (7 in descent); min stability margin 0.46; ends at (2.03, +0.85) |
-| **Unloaded** | `round_trip_unloaded/round_trip_unloaded.mp4` (7.3 min) | `round_trip_unloaded/data/` | all 4 legs ok, no abort; leg-3 verification 106%; 40 HALT events (22 in descent); min margin 0.91; ends at (1.98, -0.10) |
+| **Unloaded** | `round_trip_unloaded/round_trip_unloaded.mp4` (7.3 min) | `round_trip_unloaded/data/` | all 4 legs ok, no abort; leg-3 verification 106%; 40 HALT events (22 in descent); min margin 0.87; ends at (1.98, -0.10) |
 
 ## What is in each `data/` folder
 `roundtrip.log` / `roundtrip.csv` (the test driver's own log and 2 Hz sampled state incl. ground-truth pose), `ground_truth_pose.csv` (Gazebo pose, 20 Hz: x, y, z, roll, pitch, yaw), `rosbag/` (ROS 2 bag, zstd-compressed mcap, ~68 MiB, ~2.5 M messages:

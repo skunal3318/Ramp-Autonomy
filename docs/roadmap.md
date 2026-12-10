@@ -4,7 +4,7 @@
 
 This has been a simulation project from the start, by design, not because hardware validation was deferred by accident. Everything in
 `results.md` is a Gazebo result. Moving any of it to real hardware - a real MiR100 or comparable AMR, real IMU noise characteristics, real
-wheel-ground contact instead of ODE's Coulomb friction model - is a distinct future phase with its own validation work, not an extension of the
+wheel-ground contact instead of DART's Coulomb friction model - is a distinct future phase with its own validation work, not an extension of the
 current one.
 
 ## Slope-aware planning and control (phase 5, not started)
@@ -24,7 +24,9 @@ meaningful roll component during a clean traverse.
 ## A liveness check for the actuation-topic watchdog
 
 `cmd_vel_watchdog_node.py` is the sole publisher of the robot's real actuation topic, and if it stops running, the robot holds its last command
-rather than stopping. A heartbeat or liveness pattern between it and some independent monitor would close this; not designed or built.
+rather than stopping. Detection exists in the test harness only: `harness_guard.py` notices the node dying within 0.5 s and voids the trial.
+Nothing stops the robot, and an ordinary launch has no monitor at all. The remedy, a command timeout at the consumer, is discussed in
+[#4](https://github.com/skunal3318/Ramp-Autonomy/issues/4) and is not built.
 
 ## Pinning down the practical friction floor
 

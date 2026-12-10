@@ -65,7 +65,7 @@ braking. A complete round trip is: gate → up the ramp → across the top → b
 | Run | Length | This take's numbers | |
 |---|---|---|---|
 | **Loaded round trip** | 6.6 min | 100 kg at +0.1 m CG · all 4 legs clean · leg-3 verification 107% · 21 HALTs · min margin 0.46 | [⬇ download](https://github.com/skunal3318/Ramp-Autonomy/releases/latest/download/round_trip_loaded.mp4) |
-| **Unloaded round trip** | 7.3 min | Same route, no payload · all 4 legs clean · leg-3 verification 106% · 40 HALTs · min margin 0.91 | [⬇ download](https://github.com/skunal3318/Ramp-Autonomy/releases/latest/download/round_trip_unloaded.mp4) |
+| **Unloaded round trip** | 7.3 min | Same route, no payload · all 4 legs clean · leg-3 verification 106% · 40 HALTs · min margin 0.87 | [⬇ download](https://github.com/skunal3318/Ramp-Autonomy/releases/latest/download/round_trip_unloaded.mp4) |
 | **Delivery mission** | full mission | Two ramps, payload released on the dock, driven home empty | [⬇ download](https://github.com/skunal3318/Ramp-Autonomy/releases/latest/download/delivery_mission.mp4) |
 
 Videos live on the [latest release](https://github.com/skunal3318/Ramp-Autonomy/releases/latest) rather than in the repo (100–230 MB each).
@@ -184,8 +184,8 @@ let a two-ramp site mislabel its second climb as `DESCENT` until it was found an
 
 <br>
 
-`HALT` fires from tip-over margin, wheel slip, or a confirmed motion stall - checked on **every IMU callback (~20 Hz)**, with no slow-poll timer
-on either the publishing or consuming side.
+`HALT` fires from tip-over margin, wheel slip, or a confirmed motion stall - checked on the callback that carries each signal (margin at the IMU's
+~96 Hz, slip faster still), with no slow-poll timer on either the publishing or consuming side.
 
 The third one is the interesting one. `motion_stall_detector_node.py` sees what neither margin nor slip can: a chassis genuinely stuck while its
 wheels keep turning near their commanded rate. It uses LiDAR scan-consistency as the primary signal (preferring the 360° sensor, falling back to
@@ -529,8 +529,7 @@ Honest status - none of these are started. Details and reasoning in [`docs/roadm
 Contributions are welcome - bug reports, independent reproduction, new ramp geometries or payload configurations, and work on anything in
 [`known-limitations.md`](docs/known-limitations.md).
 
-**New here?** The [good first issues](../../contribute) are real work, not busywork - and two
-of them need no simulator at all. The highest-value ten minutes you can spend is
+**New here?** The [good first issues](../../contribute) are real work, not busywork. The highest-value ten minutes you can spend is
 [reporting the real-time factor your machine sustains](../../issues/1): the construction site cleared the guard's floor ten times out of ten on
 one laptop, and how often it clears on other hardware is still unknown.
 

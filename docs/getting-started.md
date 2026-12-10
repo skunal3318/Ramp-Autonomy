@@ -192,6 +192,10 @@ single reading of 0.9428. That reading did not recur in any of ten runs. If you 
 take it seriously but repeat it, because one low reading is not evidence that your machine is too slow. `HG_LOW_RTF` will not get you past it,
 because it relaxes a different, in-run check. `headless:=true` helps but is not enough on its own.
 
+That in-run check matters for the two-ramp and delivery missions. While the robot drives them the real-time factor sits around 0.90-0.92,
+and the monitor's default clause, two samples below 0.90, can mark a healthy run as starved. The recorded two-ramp sessions set
+`HG_LOW_RTF=0.85`; if you do the same, say so with the result. `known-limitations.md` has the detail.
+
 The most common real cause is something else still running. The guard refuses to launch on a host that already has a simulator on it, including
 one inside a container, so read what it prints rather than only its exit status.
 

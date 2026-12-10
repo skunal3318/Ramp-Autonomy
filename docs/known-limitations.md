@@ -27,6 +27,19 @@ round" status as of 2026-09-20, plus later items opened since.
   band - it carries no duration and no signal values, because no sample was taken inside the episode. Full working in
   `validation/phase8/halt_attribution/`.
 
+- **The descent brake is not shown to help.** On a 1.0 m patch of `mu` 0.35 partway down the sharp ramp, the brake intervened in all three
+  braked runs and drove `ax_max` from 2.0 to its 0.4 m/s^2 floor, and the descent was the same as unbraked: 19.21 / 19.44 / 19.31 s against
+  19.66 / 19.71 s, peak slip 0.64-1.04 against 0.68-0.82. One unbraked run aborted and did not repeat. So the brake is harmless, and at three
+  pairs on one patch it has no measured benefit (`validation/phase8/slip_patch/`). Separately, the simulator cannot test braking load
+  transfer at all, because DiffDrive imposes deceleration without passing force through the wheel joints (`validation/phase8/load_transfer/`),
+  so the 2.0 m/s^2 ceiling, about 81 % of the nominal slip limit on the 16 degree ramp, stays underived
+  ([#25](https://github.com/skunal3318/Ramp-Autonomy/issues/25)).
+- **The local costmap describes a robot smaller than the robot.** `robot_radius` is 0.45 m against 0.559 m to the outermost wheel point, and
+  `inflation_radius` is 0.4 m. `CostCritic` runs with `consider_footprint: false`, so that circle is the controller's whole collision model.
+  No validated run drives near an obstacle, so nothing published depends on it
+  ([#35](https://github.com/skunal3318/Ramp-Autonomy/issues/35)).
+- **The margin and stall HALT triggers have no hysteresis or debounce.** Slip has a 0.25 s persistence gate; margin is a bare comparison
+  against 0.15, a value that was never tuned ([#21](https://github.com/skunal3318/Ramp-Autonomy/issues/21)).
 - **The HALT/recovery push loop.** Every state change while the robot is moving pushes a new MPPI parameter profile and resets the optimizer.
   Under load, a HALT recovery can trigger a state change that re-triggers the condition that caused the HALT, observed once as a 75-HALT thrash
   (84 `halt_mode`/`flat_mode` push pairs in one run). **The loop is fixed.** A 0.25 s persistence gate on the slip HALT took the relapse rate -
@@ -78,8 +91,13 @@ round" status as of 2026-09-20, plus later items opened since.
   stayed at 758 Hz and the real-time factor did not move). Note also that `/joint_states` measured roughly **1480 Hz** on a later run rather
   than 936 Hz: the rate is not fixed, so any figure quoted for it should say when it was taken.
 
-  Note that `architecture.md` describes the HALT triggers as checked "every IMU callback (~20 Hz)". That holds for the margin path. The slip
-  path runs roughly fifty times faster than that.
+  The margin HALT path runs at the IMU's rate, about 96 Hz. The slip path runs about ten times faster than that (see `architecture.md`).
+
+  **The figures above are for a stack that is up but not driving.** That is what `verify()` gates on. While the robot drives the two-floor
+  missions the real-time factor is lower, about 0.90-0.92 in the recorded two-ramp and delivery runs, and the health monitor's default
+  "two samples below 0.90" clause can discard a healthy run as starved. The `fsm_multiramp` and `halt_loop` sessions ran with
+  `HG_LOW_RTF=0.85` for that reason, with the hard `min < 0.85` clause and the load clause still in force. The setting used for the three
+  delivery runs was not recorded. Floor-1 round trips ran at 0.92-0.95 and do not need it.
 
   **Power state matters more than any of this.** The same machine on battery, with the governor at `powersave` and the cores held near 1 GHz
   against a 4.4 GHz maximum, runs the full stack at **0.48-0.51**. If you report a real-time factor, say whether the machine was plugged in.
