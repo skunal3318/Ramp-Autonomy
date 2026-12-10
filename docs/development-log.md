@@ -1572,6 +1572,13 @@ One run per cell on a quiet host (min RTF 0.994-0.999). Verdict (HALTs; ground-t
 Earlier samples on the original geometry with the corrected turn: curved / normal / unloaded 0/18 failures on both the scoped and unscoped detectors. Round trips (unscoped detector, ascent legs physically verified, GT-vs-EKF disagreement <= 0.035 m): loaded ok 103% (13 total HALTs, 3 in descent; leg-4 end (1.99, +1.56));
 unloaded ok 103% (31 / 15; (1.95, -0.14)). Full tables, samples, instrument amendments, corrections and limits: `validation/phase8/crest_freeze/README.md`.
 
+## The matrix re-run on current code (2026-12-10) - replaces the 2026-09-20 matrix as the published one
+
+- **Why**: the 2026-09-20 matrix predates the slip persistence gate, the multi-ramp state machine fix and the crest trigger change; the two regressions since (4 PASS / 3 MARGINAL / 0 FAIL, then 0 / 6 / 1 with the FAIL in a different cell) each disagreed with it. Criteria written first (`validation/phase8/matrix_head/PREREGISTRATION.md`).
+- **Result**: six runs per cell, 42 runs, mains power, RTF 0.998-1.000, no guard stops. 6 PASS, 36 MARGINAL, 0 FAIL; every cell MARGINAL by its median run; HALTs 0-2 per run (0-8 before). All 42 pass the ground-truth ascent gate and stay on the centerline (max \|y\| <= 0.04 m). Completion 21 of 21 on the passes that recorded the descent trace; the first three passes ran without `GT_TRACE=1`, an omission recorded as a dated amendment.
+- **Cause of the MARGINAL verdicts**: all 40 HALTs are motion-stall latches. Two were checked against ground truth, one per world, and both are false - the chassis moved 1.232 m and 1.255 m in the 5 s before the latch, on the flat approach and on the flat platform. The known straight-travel blind spot, now measured on the ramp worlds.
+- **Not re-run**: round trips, two-ramp trip, delivery mission.
+
 ## Floor 2: two-floor under-construction building (2026-09-20)
 
 `construction_site.sdf` now continues past Floor 1 (`elevated_level`) with a second, 3.2 m higher storey. Full design, dimensions with

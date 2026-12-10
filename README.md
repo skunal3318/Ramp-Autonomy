@@ -27,7 +27,7 @@ It is a simulation project, deliberately. Everything below is a Gazebo result, a
 quietly deferred - see [`docs/roadmap.md`](docs/roadmap.md).
 
 > [!NOTE]
-> **This README reports failures alongside passes on purpose.** The trusted matrix is 1 PASS, 5 MARGINAL, 1 FAIL - and the four findings below
+> **This README reports failures alongside passes on purpose.** No cell of the 7-cell matrix passes reliably - every one is MARGINAL - and the four findings below
 > are all cases where the *first* convincing explanation turned out to be wrong. If you are evaluating whether to trust this code, the
 > [retrospective](docs/retrospective.md) is a better read than any benchmark table.
 
@@ -260,34 +260,42 @@ Full node graph, topic tables and layer diagrams: [`docs/architecture.md`](docs/
 Every number below follows the ground-truth methodology in [`docs/validation-methodology.md`](docs/validation-methodology.md) - verified against
 Gazebo ground truth, never against wheel odometry or the FSM's own report of its state.
 
-### The trusted 7-cell matrix
+### The 7-cell matrix
 
 <div align="center">
-<img src="docs/images/results/matrix_result.png" alt="Verdict grid for the 7-cell world by friction by payload matrix: one PASS, five MARGINAL, one FAIL, each cell annotated with HALT count and max lateral offset" width="72%">
+<img src="docs/images/results/matrix_result.png" alt="Verdict grid for the 7-cell world by friction by payload matrix on the current code: every cell MARGINAL by its median run, each annotated with the verdicts of its six runs, its HALT range and max lateral offset" width="72%">
 </div>
 
-**All 7 cells ascend (ground-truth verified) and descend the full ramp on the centreline.** The single FAIL is a HALT-count threshold on one
-run, not a completion failure - that cell's underlying sample is 12/12 completions.
+**All 42 runs ascend (ground-truth verified) and descend the full ramp on the centreline, and no cell passes reliably.** Six runs per cell on
+the current code: 6 PASS, 36 MARGINAL, 0 FAIL.
 
-Across the four loaded cells: **48 of 48 completions** (Wilson 95% interval 93–100%).
+Every one of the 40 HALTs behind those MARGINAL verdicts is a motion-stall latch, and the two checked against ground truth are false: the
+chassis had moved 1.23 m and 1.26 m in the 5 s before the detector called it stuck. That is the stall detector's known blind spot on straight
+travel over a flat floor. The other 38 latches were not checked; if they are the same, that blind spot is all that separates this matrix
+from a clean one.
 
 <details>
 <summary><b>Per-cell numbers</b></summary>
 
 <br>
 
-| Cell | HALTs | Max lateral \|y\| | Verdict |
+| Cell | Verdicts over 6 runs | HALTs per run | Max lateral \|y\| |
 |---|---|---|---|
-| sharp / normal / unloaded | 6 | 0.03 m | MARGINAL - full descent, 6/6 in sample |
-| sharp / normal / loaded | 8 | 0.02 m | **FAIL** - HALT_THRASH on this run; 12/12 in sample, HALT median 2, max 6 |
-| sharp / 0.45 / loaded | 4 | 0.02 m | MARGINAL - 12/12 in sample |
-| curved / normal / unloaded | 1 | 0.02 m | MARGINAL |
-| curved / 0.45 / unloaded | 4 | 0.03 m | MARGINAL |
-| curved / normal / loaded | 0 | 0.02 m | **PASS** - 12/12 in sample |
-| curved / 0.45 / loaded | 5 | 0.02 m | MARGINAL - 12/12 in sample |
+| sharp / normal / unloaded | 6 MARGINAL | 1, 1, 1, 1, 2, 1 | 0.02 m |
+| sharp / normal / loaded | 6 MARGINAL | 1, 1, 1, 1, 1, 1 | 0.02 m |
+| sharp / 0.45 / loaded | 6 MARGINAL | 1, 1, 1, 1, 1, 1 | 0.02 m |
+| curved / normal / unloaded | 2 PASS, 4 MARGINAL | 1, 1, 0, 0, 1, 1 | 0.02 m |
+| curved / 0.45 / unloaded | 2 PASS, 4 MARGINAL | 1, 1, 0, 1, 0, 1 | 0.04 m |
+| curved / normal / loaded | 1 PASS, 5 MARGINAL | 1, 1, 1, 1, 1, 0 | 0.02 m |
+| curved / 0.45 / loaded | 1 PASS, 5 MARGINAL | 0, 1, 1, 2, 1, 1 | 0.02 m |
 
-One run per cell on a quiet host (real-time factor 0.994–0.999). Sharp/unloaded was only tested at normal friction; sharp/loaded at both, since
-loaded climbing is where the friction floor actually binds.
+Run on 2026-12-10 on a quiet host on mains power (real-time factor 0.998-1.000), criteria written first. Completion was measured on 21 of the
+runs and is 21 of 21. Sharp/unloaded was only tested at normal friction; sharp/loaded at both, since loaded climbing is where the friction
+floor actually binds. Record: [`validation/phase8/matrix_head/README.md`](validation/phase8/matrix_head/README.md).
+
+The matrix published before this was one run per cell on older code (2026-09-20): 1 PASS, 5 MARGINAL, 1 FAIL, with 0 to 8 HALTs per cell.
+That session also ran the four loaded cells at sample size: 48 of 48 completions (Wilson 95% interval 93-100%). Both are kept in
+[`docs/results.md`](docs/results.md).
 
 </details>
 
@@ -501,7 +509,7 @@ The full design record, with citations and the complete Fuel sourcing tables, is
 | [`getting-started.md`](docs/getting-started.md) | Build, run, launch arguments, the validation suite |
 | [`simulation-world.md`](docs/simulation-world.md) | The construction site, its real-world grounding, the two-floor building |
 | [`validation-methodology.md`](docs/validation-methodology.md) | Ground-truth verification and the positive-control testing pattern |
-| [`results.md`](docs/results.md) | The trusted matrix, round-trip numbers, the delivery mission |
+| [`results.md`](docs/results.md) | The 7-cell matrix, round-trip numbers, the delivery mission |
 | [`retrospective.md`](docs/retrospective.md) | Four findings that changed shape between first observation and root cause |
 | [`known-limitations.md`](docs/known-limitations.md) | What's genuinely open, and what's a standing scope boundary |
 | [`roadmap.md`](docs/roadmap.md) | Sim-to-real and the rest of what isn't built |

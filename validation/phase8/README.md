@@ -44,6 +44,7 @@ Open, or still the current answer:
 
 | | |
 |---|---|
+| `matrix_head/` | The 7-cell matrix on the current code, six runs per cell, and why every cell is MARGINAL |
 | `slip_rate/` | What actually costs the real-time factor, and who it belongs to |
 | `halt_attribution/` | Which trigger explains each HALT, and what the CSV cannot show ([#32](https://github.com/skunal3318/Ramp-Autonomy/issues/32)) |
 | `slip_patch/` | Testing the descent brake against real slip ([#28](https://github.com/skunal3318/Ramp-Autonomy/issues/28)) |

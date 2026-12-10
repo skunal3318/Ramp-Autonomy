@@ -4,29 +4,41 @@ This is the current, trusted state of the project - the matrix and round-trip nu
 `retrospective.md`. Where a number superseded an earlier one, only the final number appears here; the history of what changed and why is in the
 retrospective. Every result below follows the ground-truth methodology in `validation-methodology.md`.
 
-## The trusted 7-cell matrix
+## The 7-cell matrix
 
-Final run (2026-09-20), after the ramp-geometry fix, the corrected closed-loop-on-flat-ground turn procedure, the unscoped stall detector, and
-the ground-truth ascent gate. One run per cell on a quiet host (real-time factor 0.994-0.999).
+Re-run on the current code on 2026-12-10: six runs per cell, 42 in all, on a quiet host on mains power (real-time factor 0.998-1.000).
+Criteria were written before the run. Full record: `validation/phase8/matrix_head/README.md`.
 
-![Verdict grid for the trusted 7-cell matrix: green PASS, yellow MARGINAL, red FAIL, each cell annotated with its HALT count and max ground-truth lateral offset](images/results/matrix_result.png)
+![Verdict grid for the 7-cell matrix on the current code: every cell MARGINAL by its median run, each annotated with the verdicts of its six runs, its HALT range and max ground-truth lateral offset](images/results/matrix_result.png)
 *Sharp-world unloaded was only tested at normal friction; sharp loaded was tested at both, since loaded climbing is where this project's friction floor actually binds.*
 
-| Cell | HALTs | Max lateral \|y\| | Verdict |
+| Cell | Verdicts over 6 runs | HALTs per run | Max \|y\| |
 |---|---|---|---|
-| sharp / normal friction / unloaded | 6 | 0.03 m | MARGINAL - full descent, 6/6 in the regression sample |
-| sharp / normal friction / loaded | 8 | 0.02 m | FAIL: HALT_THRASH on this one run - climbs and descends fully (12/12 in the sample; HALT median 2, max 6) |
-| sharp / 0.45 friction / loaded | 4 | 0.02 m | MARGINAL - 12/12 in the sample |
-| curved / normal friction / unloaded | 1 | 0.02 m | MARGINAL |
-| curved / 0.45 friction / unloaded | 4 | 0.03 m | MARGINAL |
-| curved / normal friction / loaded | 0 | 0.02 m | PASS - 12/12 in the sample |
-| curved / 0.45 friction / loaded | 5 | 0.02 m | MARGINAL - 12/12 in the sample |
+| sharp / normal friction / unloaded | 6 MARGINAL | 1, 1, 1, 1, 2, 1 | 0.02 m |
+| sharp / normal friction / loaded | 6 MARGINAL | 1, 1, 1, 1, 1, 1 | 0.02 m |
+| sharp / 0.45 friction / loaded | 6 MARGINAL | 1, 1, 1, 1, 1, 1 | 0.02 m |
+| curved / normal friction / unloaded | 2 PASS, 4 MARGINAL | 1, 1, 0, 0, 1, 1 | 0.02 m |
+| curved / 0.45 friction / unloaded | 2 PASS, 4 MARGINAL | 1, 1, 0, 1, 0, 1 | 0.04 m |
+| curved / normal friction / loaded | 1 PASS, 5 MARGINAL | 1, 1, 1, 1, 1, 0 | 0.02 m |
+| curved / 0.45 friction / loaded | 1 PASS, 5 MARGINAL | 0, 1, 1, 2, 1, 1 | 0.02 m |
 
-All 7 cells now ascend (ground-truth verified) and descend the whole ramp on the centerline (travel 5.6-5.8 m each). 1 PASS, 5 MARGINAL, 1 FAIL,
-and the FAIL is a HALT-count threshold on a single run, not a completion failure - the underlying sample for that cell is 12/12 completions.
-Loaded cells: 48 of 48 completions across the four loaded cells (Wilson 95% interval 93-100%). Round trips on the original geometry with the
-corrected turn procedure: loaded 103% leg verification (13 total HALTs, 3 in descent, final position (1.99, +1.56)); unloaded 103% (31 HALTs, 15
-in descent; final position (1.95, -0.14)). Full tables and every sample: `validation/phase8/crest_freeze/README.md`.
+6 PASS, 36 MARGINAL, 0 FAIL; every cell is MARGINAL by its median run. All 42 runs pass the ground-truth ascent gate, reach the descent and
+stay on the centerline. Completion (ground-truth descent travel of at least 4.5 m) was measured on 21 of the runs and is 21 of 21, travel
+5.55-5.79 m; the other 21 ran without the trace that measures it.
+
+No cell passes reliably, and the reason is one thing. All 40 HALTs logged across the 42 runs are motion-stall latches, none is slip or
+margin, and the two that were checked against ground truth are false: the chassis had moved 1.23 m and 1.26 m in the 5 s before the latch.
+It is the stall detector's known blind spot on straight travel over a flat floor (`known-limitations.md`).
+
+### The earlier matrix (2026-09-20)
+
+The matrix published until this re-run was one run per cell on older code: 1 PASS, 5 MARGINAL, 1 FAIL, HALT counts 0 to 8, the FAIL being a
+HALT-count threshold on sharp / normal / loaded. The slip persistence gate, the multi-ramp state machine fix and the crest trigger change
+landed after it. That session also ran the loaded cells at sample size: 48 of 48 completions across the four loaded cells (Wilson 95%
+interval 93-100%), using a completion criterion that was amended after the data came in and is disclosed where it is reported. Round trips on
+the original geometry with the corrected turn procedure: loaded 103% leg verification (13 total HALTs, 3 in descent, final position
+(1.99, +1.56)); unloaded 103% (31 HALTs, 15 in descent; final position (1.95, -0.14)). Full tables and every sample:
+`validation/phase8/crest_freeze/README.md`.
 
 ## Construction site round trips
 

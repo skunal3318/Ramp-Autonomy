@@ -1,0 +1,8 @@
+
+=== curved_loaded_normal: 1383 ground-truth samples
+
+=== curved_loaded_normal_r2: 1402 ground-truth samples
+  latch at t=1796873270.90: chassis moved 1.255 m in the prior 5 s (0.251 m/s), from x=8.13 z=1.21 to x=9.38 z=1.23, pitch +0.0 deg -> FALSE LATCH
+
+=== sharp_loaded_normal: 1447 ground-truth samples
+  latch at t=1796873005.48: chassis moved 1.232 m in the prior 5 s (0.246 m/s), from x=2.65 z=0.23 to x=3.88 z=0.25, pitch -5.4 deg -> FALSE LATCH
