@@ -1,0 +1,19 @@
+
+################ detector: beamcount ################
+NORMAL sessions (n=2): every latch is scored against ground truth
+  session                             leg3 s  ok  latches  false  leg3 latches  leg3 false  leg3 stalled s
+  beamcount_normal_loaded_71.npz         111   T        8      8             3           3              30
+  beamcount_normal_unloaded_72.npz       112   T        8      8             3           3              30
+  mean leg-3 duration (s)                     111.9  (sd 0.7)
+  mean latches / session                        8.0  (sd 0.0)
+  mean FALSE latches / session                  8.0  (sd 0.0)
+  mean FALSE latches in leg 3 / session         3.0  (sd 0.0)
+  mean seconds stall-latched in leg 3          30.0  (sd 0.0)
+  fraction of leg-3 time spent stall-latched: 26.8%   completed: 2/2
+  FALSE latches by phase / motion type (all sessions): leg1 straight: 4, leg2 straight: 6, leg3-platform straight: 6
+FREEZE sessions (n=2); positive control = commanded-and-blocked episodes (ground truth)
+  event           detected/scorable    95% Wilson CI   latency s (median / max)
+  straight_raw            2/2           34-100%                  5.1 / 5.1   (spawn failures 0)
+  arc                     4/4           51-100%                 6.4 / 10.7   (spawn failures 0)
+  taper                   2/2           34-100%                  5.2 / 5.2   (spawn failures 0)
+  ALL                     8/8           68-100%      justified latches total: 25

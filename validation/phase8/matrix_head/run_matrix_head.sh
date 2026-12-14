@@ -1,7 +1,7 @@
 #!/bin/bash
 # Three passes of the 7-cell matrix on the current code. See PREREGISTRATION.md.
-# usage: RAMP_WS=/path/to/ws ./run_matrix_head.sh
-WS=${RAMP_WS:?}; P8=$WS/validation/phase8; D=$P8/matrix_head
+# usage: RAMP_WS=/path/to/ws [OUT=dir] [FIRST=n LAST=m] ./run_matrix_head.sh
+WS=${RAMP_WS:?}; P8=$WS/validation/phase8; D=${OUT:-$P8/matrix_head}
 FIRST=${FIRST:-1}; LAST=${LAST:-3}; MAX_ATTEMPTS=3
 # Prints the ground-truth descent samples the completion criterion needs. It changes no behaviour.
 export GT_TRACE=1

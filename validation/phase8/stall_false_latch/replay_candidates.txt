@@ -1,0 +1,35 @@
+##### final_* sessions (the batch behind 18/18 on the installed detector)
+12 sessions; the live node latched 175 times: 149 while moving (false), 14 justified (true)
+FP ticks: stall condition true on ticks commanded >= 5 s where ground truth says the robot is moving
+true latches kept: of the live node's justified latches, how many the rule still makes
+sim latches: the latch logic run open-loop on the recorded inputs, total / while moving / justified
+rule                   FP ticks, rotating     FP ticks, straight  true latches kept    sim latches
+installed                   0/6545 (0.0%)      1700/33658 (5.1%)     14/14 (100.0%)     178/152/14
+both(K=3,S=0.1)             0/6545 (0.0%)      1010/33658 (3.0%)      12/14 (85.7%)       93/72/11
+count(K=2,S=0.1)            0/6545 (0.0%)       944/33658 (2.8%)      12/14 (85.7%)       86/65/11
+count(K=2,S=0.15)           0/6545 (0.0%)       950/33658 (2.8%)      12/14 (85.7%)       89/68/11
+count(K=2,S=0.2)            0/6545 (0.0%)      1032/33658 (3.1%)      12/14 (85.7%)      102/81/11
+count(K=3,S=0.1)            0/6545 (0.0%)      1010/33658 (3.0%)      12/14 (85.7%)       93/72/11
+count(K=3,S=0.15)           0/6545 (0.0%)      1061/33658 (3.2%)      12/14 (85.7%)      106/85/11
+count(K=3,S=0.2)            0/6545 (0.0%)      1137/33658 (3.4%)      12/14 (85.7%)      112/91/11
+count(K=5,S=0.1)            0/6545 (0.0%)      1451/33658 (4.3%)      13/14 (92.9%)      123/99/13
+count(K=5,S=0.15)           0/6545 (0.0%)      1603/33658 (4.8%)      13/14 (92.9%)     127/104/13
+count(K=5,S=0.2)            0/6545 (0.0%)      1734/33658 (5.2%)      13/14 (92.9%)     132/109/13
+
+##### new_* sessions
+12 sessions; the live node latched 166 times: 140 while moving (false), 10 justified (true)
+FP ticks: stall condition true on ticks commanded >= 5 s where ground truth says the robot is moving
+true latches kept: of the live node's justified latches, how many the rule still makes
+sim latches: the latch logic run open-loop on the recorded inputs, total / while moving / justified
+rule                   FP ticks, rotating     FP ticks, straight  true latches kept    sim latches
+installed                   0/6205 (0.0%)      1659/32857 (5.0%)     10/10 (100.0%)     166/140/10
+both(K=3,S=0.1)             0/6205 (0.0%)      1007/32857 (3.1%)       9/10 (90.0%)        97/74/9
+count(K=2,S=0.1)            0/6205 (0.0%)       950/32857 (2.9%)       9/10 (90.0%)        91/68/9
+count(K=2,S=0.15)           0/6205 (0.0%)       965/32857 (2.9%)       9/10 (90.0%)        98/75/9
+count(K=2,S=0.2)            0/6205 (0.0%)      1032/32857 (3.1%)       9/10 (90.0%)       108/85/9
+count(K=3,S=0.1)            0/6205 (0.0%)      1007/32857 (3.1%)       9/10 (90.0%)        97/74/9
+count(K=3,S=0.15)           0/6205 (0.0%)      1058/32857 (3.2%)       9/10 (90.0%)       113/90/9
+count(K=3,S=0.2)            0/6205 (0.0%)      1154/32857 (3.5%)       9/10 (90.0%)       115/92/9
+count(K=5,S=0.1)            0/6205 (0.0%)      1481/32857 (4.5%)     10/10 (100.0%)      126/102/9
+count(K=5,S=0.15)           0/6205 (0.0%)      1620/32857 (4.9%)     10/10 (100.0%)      135/111/9
+count(K=5,S=0.2)            0/6205 (0.0%)      1757/32857 (5.3%)     10/10 (100.0%)      135/111/9

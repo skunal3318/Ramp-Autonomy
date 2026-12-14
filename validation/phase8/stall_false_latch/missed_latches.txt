@@ -1,0 +1,26 @@
+final_freeze_loaded_61.npz       latch at + 141.8 s  beams>0.1 ring       - profile    0/89  candidate sees no movement 0.0 s after the live latch
+final_freeze_loaded_61.npz       latch at + 179.9 s  beams>0.1 ring       - profile    4/89  candidate sees no movement 0.3 s after the live latch
+final_freeze_loaded_61.npz       latch at + 216.8 s  beams>0.1 ring       - profile    0/87  candidate sees no movement 0.0 s after the live latch
+final_freeze_loaded_63.npz       latch at + 150.5 s  beams>0.1 ring       - profile    0/89  candidate sees no movement 0.0 s after the live latch
+final_freeze_loaded_63.npz       latch at + 179.3 s  beams>0.1 ring       - profile    7/88  candidate sees no movement 0.6 s after the live latch
+final_freeze_loaded_65.npz       latch at + 147.0 s  beams>0.1 ring       - profile    0/89  candidate sees no movement 0.0 s after the live latch
+final_freeze_loaded_65.npz       latch at + 217.4 s  beams>0.1 ring       - profile    0/87  candidate sees no movement 0.0 s after the live latch
+final_freeze_unloaded_62.npz     latch at + 154.8 s  beams>0.1 ring       - profile   0/150  candidate sees no movement 0.0 s after the live latch
+final_freeze_unloaded_62.npz     latch at + 232.8 s  beams>0.1 ring       - profile   1/147  candidate sees no movement 0.0 s after the live latch
+final_freeze_unloaded_64.npz     latch at + 152.4 s  beams>0.1 ring       - profile   0/150  candidate sees no movement 0.0 s after the live latch
+final_freeze_unloaded_64.npz     latch at + 179.8 s  beams>0.1 ring       - profile   9/149  candidate sees no movement 4.8 s after the live latch
+final_freeze_unloaded_64.npz     latch at + 216.9 s  beams>0.1 ring       - profile   0/147  candidate sees no movement 0.0 s after the live latch
+final_freeze_unloaded_66.npz     latch at + 157.2 s  beams>0.1 ring       - profile   5/150  candidate sees no movement 0.2 s after the live latch
+final_freeze_unloaded_66.npz     latch at + 228.5 s  beams>0.1 ring       - profile   0/147  candidate sees no movement 0.0 s after the live latch
+new_freeze_loaded_41.npz         latch at + 141.7 s  beams>0.1 ring       - profile    0/89  candidate sees no movement 0.0 s after the live latch
+new_freeze_loaded_41.npz         latch at + 215.9 s  beams>0.1 ring       - profile    0/87  candidate sees no movement 0.0 s after the live latch
+new_freeze_loaded_43.npz         latch at + 149.3 s  beams>0.1 ring       - profile    0/89  candidate sees no movement 0.0 s after the live latch
+new_freeze_loaded_43.npz         latch at + 177.8 s  beams>0.1 ring       - profile    7/89  candidate sees no movement 0.7 s after the live latch
+new_freeze_loaded_45.npz         latch at + 145.3 s  beams>0.1 ring       - profile    0/89  candidate sees no movement 0.0 s after the live latch
+new_freeze_loaded_45.npz         latch at + 175.8 s  beams>0.1 ring       - profile    1/89  candidate sees no movement 0.0 s after the live latch
+new_freeze_unloaded_42.npz       latch at + 159.0 s  beams>0.1 ring       - profile   0/150  candidate sees no movement 0.0 s after the live latch
+new_freeze_unloaded_44.npz       latch at + 152.3 s  beams>0.1 ring       - profile   0/150  candidate sees no movement 0.0 s after the live latch
+new_freeze_unloaded_46.npz       latch at + 158.7 s  beams>0.1 ring       - profile   0/150  candidate sees no movement 0.0 s after the live latch
+new_freeze_unloaded_46.npz       latch at + 236.1 s  beams>0.1 ring       - profile   0/147  candidate sees no movement 0.0 s after the live latch
+
+24 true latches: candidate agrees within 0.3 s in 21, later in 3 (max 4.8 s), never within 12 s in 0

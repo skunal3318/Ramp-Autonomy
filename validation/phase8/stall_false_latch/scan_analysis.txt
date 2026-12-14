@@ -1,0 +1,50 @@
+
+=== curved_loaded_mu045_origgeom: 4 latch(es)
+  scan_360 MOVING  250 windows,  154 with >= 30 comparable beams | mean diff min/med/max 0.0701/1.6403/7.6845 | beams>0.05 min/med/max 30/120/146 | beams>0.10 min/med/max 4/116/146 | n beams med 120
+  scan_360 STUCK     9 windows,    0 with >= 30 comparable beams
+  scan     MOVING  250 windows,  250 with >= 30 comparable beams | mean diff min/med/max 0.0740/0.1578/0.3455 | beams>0.05 min/med/max 13/38/85 | beams>0.10 min/med/max 7/27/64 | n beams med 164
+  scan     STUCK    10 windows,   10 with >= 30 comparable beams | mean diff min/med/max 0.0096/0.0101/0.0107 | beams>0.05 min/med/max 0/0/1 | beams>0.10 min/med/max 0/0/0 | n beams med 156
+  latch 1796874271.7 scan_360: gt disp 0.000 m (STUCK), n 0, mean diff nan, beams>0.05 0, beams>0.10 0, max nan, gained/lost 0
+  latch 1796874271.7 scan    : gt disp 0.000 m (STUCK), n 156, mean diff 0.0099, beams>0.05 0, beams>0.10 0, max 0.034, gained/lost 0
+  latch 1796874286.9 scan_360: gt disp 0.000 m (STUCK), n 0, mean diff nan, beams>0.05 0, beams>0.10 0, max nan, gained/lost 0
+  latch 1796874286.9 scan    : gt disp 0.000 m (STUCK), n 156, mean diff 0.0097, beams>0.05 0, beams>0.10 0, max 0.048, gained/lost 0
+  latch 1796874302.1 scan_360: gt disp 0.000 m (STUCK), n 0, mean diff nan, beams>0.05 0, beams>0.10 0, max nan, gained/lost 0
+  latch 1796874302.1 scan    : gt disp 0.000 m (STUCK), n 156, mean diff 0.0096, beams>0.05 0, beams>0.10 0, max 0.047, gained/lost 0
+
+=== curved_loaded_normal: 1 latch(es)
+  scan_360 MOVING  421 windows,  196 with >= 30 comparable beams | mean diff min/med/max 0.0968/1.6674/8.2221 | beams>0.05 min/med/max 30/120/144 | beams>0.10 min/med/max 30/119/142 | n beams med 120
+  scan_360 STUCK  no windows
+  scan     MOVING  420 windows,  420 with >= 30 comparable beams | mean diff min/med/max 0.0491/0.1923/0.5742 | beams>0.05 min/med/max 3/39/70 | beams>0.10 min/med/max 3/28/54 | n beams med 161
+  scan     STUCK  no windows
+  latch 1796874149.3 scan_360: gt disp 1.255 m (MOVING), n 0, mean diff nan, beams>0.05 0, beams>0.10 0, max nan, gained/lost 0
+  latch 1796874149.3 scan    : gt disp 1.255 m (MOVING), n 156, mean diff 0.0491, beams>0.05 25, beams>0.10 17, max 0.923, gained/lost 2
+
+=== sharp_loaded_normal: 1 latch(es)
+  scan_360 MOVING  357 windows,  219 with >= 30 comparable beams | mean diff min/med/max 0.0234/1.6129/6.2804 | beams>0.05 min/med/max 3/120/144 | beams>0.10 min/med/max 2/120/144 | n beams med 120
+  scan_360 STUCK  no windows
+  scan     MOVING  357 windows,  357 with >= 30 comparable beams | mean diff min/med/max 0.0563/0.2240/0.6254 | beams>0.05 min/med/max 4/32/85 | beams>0.10 min/med/max 4/26/65 | n beams med 161
+  scan     STUCK  no windows
+  latch 1796874011.1 scan_360: gt disp 1.231 m (MOVING), n 30, mean diff 0.0282, beams>0.05 3, beams>0.10 3, max 0.223, gained/lost 173
+  latch 1796874011.1 scan    : gt disp 1.231 m (MOVING), n 170, mean diff 0.1435, beams>0.05 77, beams>0.10 54, max 6.228, gained/lost 9
+
+=== all cells, /scan fallback windows the detector would act on (scan_360 below the beam floor is assumed; see per-cell lines)
+  MOVING 1027 windows: current rule (mean diff < 0.05) says "no movement" in 1 (0%)
+      mean  p05 0.08436  p50 0.1968  p95 0.4343  max 0.6254
+      n05   p05 6  p50 36  p95 70  max 85
+      n10   p05 6  p50 27  p95 55  max 65
+      mx    p05 1.329  p50 3.597  p95 8.796  max 9.415
+      straight-commanded windows: 913; of those "no movement" by the current rule: 1
+  STUCK  10 windows: current rule (mean diff < 0.05) says "no movement" in 10 (100%)
+      mean  p05 0.009577  p50 0.01017  p95 0.01071  max 0.01071
+      n05   p05 0  p50 0  p95 1  max 1
+      n10   p05 0  p50 0  p95 0  max 0
+      mx    p05 0.034  p50 0.044  p95 0.052  max 0.052
+      straight-commanded windows: 10; of those "no movement" by the current rule: 10
+
+=== combined two-sensor verdict per window: current rule against the candidate (>= 3 beams changed by > 0.1 m on either sensor)
+  ALL                            MOVING  1027 windows: "no movement" under the current rule    3, under the candidate    0
+  ALL                            STUCK     10 windows: "no movement" under the current rule   10, under the candidate   10
+  curved_loaded_mu045_origgeom   MOVING   250 windows: "no movement" under the current rule    0, under the candidate    0
+  curved_loaded_mu045_origgeom   STUCK     10 windows: "no movement" under the current rule   10, under the candidate   10
+  curved_loaded_normal           MOVING   420 windows: "no movement" under the current rule    1, under the candidate    0
+  sharp_loaded_normal            MOVING   357 windows: "no movement" under the current rule    2, under the candidate    0

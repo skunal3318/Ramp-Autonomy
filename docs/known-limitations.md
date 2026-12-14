@@ -122,7 +122,9 @@ Not open questions - documented properties of this project as scoped, with no pl
   for with a bias-subtraction scheme (a real gyro would need one; a 0.05 rad/s simulated bias was shown to mask real freezes in testing).
   On the ramp worlds this is what keeps every matrix cell at MARGINAL: all 40 HALTs across 42 runs on 2026-12-10 were stall latches, and the
   two checked against ground truth fired on a chassis that had moved 1.23 m and 1.26 m in the prior 5 s
-  (`validation/phase8/matrix_head/`).
+  (`validation/phase8/matrix_head/`). Counting changed beams as extra movement evidence was tried and rejected: it cut false latches
+  from 12.2 to 8 per session but latched a creeping blocked chassis at 10.1 s and 10.7 s against an 8 s deadline
+  (`validation/phase8/stall_false_latch/`).
 - **`cmd_vel_watchdog_node.py` is a single point of failure for stopping the robot.** If it stops running, nothing publishes the robot's
   actuation topic at all - the robot holds its last command rather than actively stopping, because DiffDrive keeps the last command it was
   given indefinitely. **That is unchanged, and it is the part that matters.** What exists is detection, not a remedy: the watchdog is the only
