@@ -263,37 +263,38 @@ Gazebo ground truth, never against wheel odometry or the FSM's own report of its
 ### The 7-cell matrix
 
 <div align="center">
-<img src="docs/images/results/matrix_result.png" alt="Verdict grid for the 7-cell world by friction by payload matrix on the current code: every cell MARGINAL by its median run, each annotated with the verdicts of its six runs, its HALT range and max lateral offset" width="72%">
+<img src="docs/images/results/matrix_result.png" alt="Verdict grid for the 7-cell world by friction by payload matrix on the current code: the three sharp cells and curved / 0.45 / unloaded PASS by their median run, the other three curved cells MARGINAL, each annotated with the verdicts of its three runs, its HALT range and max lateral offset" width="72%">
 </div>
 
-**All 42 runs ascend (ground-truth verified) and descend the full ramp on the centreline, and no cell passes reliably.** Six runs per cell on
-the current code: 6 PASS, 36 MARGINAL, 0 FAIL.
+**All 21 runs ascend (ground-truth verified) and descend the full ramp on the centreline. The sharp world passes 9 of 9; the curved world
+does not pass reliably.** Three runs per cell on the current code: 13 PASS, 8 MARGINAL, 0 FAIL.
 
-Every one of the 40 HALTs behind those MARGINAL verdicts is a motion-stall latch, and the two checked against ground truth are false: the
-chassis had moved 1.23 m and 1.26 m in the 5 s before the detector called it stuck. That is the stall detector's known blind spot on straight
-travel over a flat floor. The other 38 latches were not checked; if they are the same, that blind spot is all that separates this matrix
-from a clean one.
+All 8 HALTs behind the MARGINAL verdicts are motion-stall latches on the curved world: the stall detector's blind spot on straight travel
+over a flat floor. Four days earlier every cell was MARGINAL for that reason (6 PASS, 36 MARGINAL over 42 runs). On the sharp world the
+detector was reading the one LiDAR that could barely see; it now takes movement from either, and the sharp latch is gone. The curved world
+and the construction site are unchanged by that fix.
 
 <details>
 <summary><b>Per-cell numbers</b></summary>
 
 <br>
 
-| Cell | Verdicts over 6 runs | HALTs per run | Max lateral \|y\| |
-|---|---|---|---|
-| sharp / normal / unloaded | 6 MARGINAL | 1, 1, 1, 1, 2, 1 | 0.02 m |
-| sharp / normal / loaded | 6 MARGINAL | 1, 1, 1, 1, 1, 1 | 0.02 m |
-| sharp / 0.45 / loaded | 6 MARGINAL | 1, 1, 1, 1, 1, 1 | 0.02 m |
-| curved / normal / unloaded | 2 PASS, 4 MARGINAL | 1, 1, 0, 0, 1, 1 | 0.02 m |
-| curved / 0.45 / unloaded | 2 PASS, 4 MARGINAL | 1, 1, 0, 1, 0, 1 | 0.04 m |
-| curved / normal / loaded | 1 PASS, 5 MARGINAL | 1, 1, 1, 1, 1, 0 | 0.02 m |
-| curved / 0.45 / loaded | 1 PASS, 5 MARGINAL | 0, 1, 1, 2, 1, 1 | 0.02 m |
+| Cell | Verdicts over 3 runs | HALTs per run | HALTs per run before the fix (6 runs) | Max lateral \|y\| |
+|---|---|---|---|---|
+| sharp / normal / unloaded | 3 PASS | 0, 0, 0 | 1, 1, 1, 1, 2, 1 | 0.05 m |
+| sharp / normal / loaded | 3 PASS | 0, 0, 0 | 1, 1, 1, 1, 1, 1 | 0.02 m |
+| sharp / 0.45 / loaded | 3 PASS | 0, 0, 0 | 1, 1, 1, 1, 1, 1 | 0.02 m |
+| curved / normal / unloaded | 1 PASS, 2 MARGINAL | 1, 1, 0 | 1, 1, 0, 0, 1, 1 | 0.02 m |
+| curved / 0.45 / unloaded | 2 PASS, 1 MARGINAL | 0, 1, 0 | 1, 1, 0, 1, 0, 1 | 0.02 m |
+| curved / normal / loaded | 1 PASS, 2 MARGINAL | 1, 1, 0 | 1, 1, 1, 1, 1, 0 | 0.02 m |
+| curved / 0.45 / loaded | 3 MARGINAL | 1, 1, 1 | 0, 1, 1, 2, 1, 1 | 0.02 m |
 
-Run on 2026-12-10 on a quiet host on mains power (real-time factor 0.998-1.000), criteria written first. Completion was measured on 21 of the
-runs and is 21 of 21. Sharp/unloaded was only tested at normal friction; sharp/loaded at both, since loaded climbing is where the friction
-floor actually binds. Record: [`validation/phase8/matrix_head/README.md`](validation/phase8/matrix_head/README.md).
+Run on 2026-12-14 on a quiet host on mains power (real-time factor 0.998-1.000), criteria written first. Completion is 21 of 21.
+Sharp/unloaded was only tested at normal friction; sharp/loaded at both, since loaded climbing is where the friction floor actually binds.
+Record: [`validation/phase8/stall_false_latch/README.md`](validation/phase8/stall_false_latch/README.md); the matrix before the fix is in
+[`validation/phase8/matrix_head/README.md`](validation/phase8/matrix_head/README.md).
 
-The matrix published before this was one run per cell on older code (2026-09-20): 1 PASS, 5 MARGINAL, 1 FAIL, with 0 to 8 HALTs per cell.
+The first published matrix was one run per cell on older code (2026-09-20): 1 PASS, 5 MARGINAL, 1 FAIL, with 0 to 8 HALTs per cell.
 That session also ran the four loaded cells at sample size: 48 of 48 completions (Wilson 95% interval 93-100%). Both are kept in
 [`docs/results.md`](docs/results.md).
 

@@ -176,7 +176,7 @@ SCAN_DIFF_STALL_THRESHOLD_M = 0.05
 # construction_site.sdf's open elevated platform (too open for its 12 m
 # range in every direction); /scan returns 77/360 valid beams at that
 # same position. Each sensor is used only when it clears this floor -
-# see the module docstring for why /scan_360 is preferred when both do.
+# when both clear it, movement on either one counts (see _check_lidar_stall).
 MIN_VALID_COMPARABLE_BEAMS = 30  # don't trust the metric on a near-empty scan
 STALL_WINDOW_S = 5.0  # long enough to reject normal brief pauses/replans
 # Live-tested and found to deadlock PERMANENTLY: clearing the latch only
@@ -358,22 +358,15 @@ class MotionStallDetector(Node):
         return len(diffs), sum(diffs) / len(diffs)
 
     def _check_lidar_stall(self, now) -> bool:
-        # Prefer /scan_360 (no flat-floor blind spot - see module
-        # docstring) whenever it has enough valid data; fall back to
-        # /scan (the ramp-profiling LiDAR) only when /scan_360 doesn't -
-        # this is specifically the open-area case /scan_360 can't see at
-        # all (construction_site.sdf's elevated platform).
         n360, diff360 = self._scan_diff(self._scan_360_history, now)
         nramp, diffram = self._scan_diff(self._scan_ramp_history, now)
-        if n360 >= MIN_VALID_COMPARABLE_BEAMS:
-            scan_shows_no_movement = diff360 < SCAN_DIFF_STALL_THRESHOLD_M
-            have_data = True
-        elif nramp >= MIN_VALID_COMPARABLE_BEAMS:
-            scan_shows_no_movement = diffram < SCAN_DIFF_STALL_THRESHOLD_M
-            have_data = True
-        else:
-            scan_shows_no_movement = False
-            have_data = False
+        # Movement on either usable LiDAR is movement. /scan_360 alone was not enough: with
+        # barely MIN_VALID_COMPARABLE_BEAMS it read 0.028 m on a robot that /scan saw moving
+        # (validation/phase8/stall_false_latch/). /scan's blind spot only ever hides movement,
+        # so it cannot overrule a /scan_360 that sees it.
+        usable = [d for n, d in ((n360, diff360), (nramp, diffram)) if n >= MIN_VALID_COMPARABLE_BEAMS]
+        have_data = bool(usable)
+        scan_shows_no_movement = have_data and all(d < SCAN_DIFF_STALL_THRESHOLD_M for d in usable)
 
         # Rotation seen by the gyro means the chassis is not frozen, whatever the (blind) scan says.
         if have_data and scan_shows_no_movement and self._imu_rotation_observed(now):

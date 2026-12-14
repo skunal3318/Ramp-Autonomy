@@ -1579,6 +1579,15 @@ unloaded ok 103% (31 / 15; (1.95, -0.14)). Full tables, samples, instrument amen
 - **Cause of the MARGINAL verdicts**: all 40 HALTs are motion-stall latches. Two were checked against ground truth, one per world, and both are false - the chassis moved 1.232 m and 1.255 m in the 5 s before the latch, on the flat approach and on the flat platform. The known straight-travel blind spot, now measured on the ramp worlds.
 - **Not re-run**: round trips, two-ramp trip, delivery mission.
 
+## Stall detector: movement from either LiDAR (2026-12-14)
+
+- **Why**: the 2026-12-10 matrix was MARGINAL in every cell on false stall latches. On the sharp flat approach `/scan_360` had the minimum 30 comparable beams and a mean change of 0.028 m, and was preferred over `/scan` at 0.144 m.
+- **Tried first, rejected**: also requiring fewer than 3 beams changed by more than 0.10 m. It cut construction-site false latches from 12.2 to 8 per session and latched a creeping blocked chassis at 10.1 s and 10.7 s against the 8 s deadline. Restored from backup.
+- **Installed**: "no movement" needs a mean under 0.05 m on every LiDAR with 30 comparable beams. No new threshold. sha256 48625b76906f0bef... to 7e56215a8374a9fa.... Criteria written first (`validation/phase8/stall_false_latch/PREREGISTRATION_EITHER.md`).
+- **Result**: positive control 25 of 25 freezes, worst latency 5.3 s, no false latch while rotating; real wedge still latches and fails to reach the platform; matrix 13 PASS, 8 MARGINAL, 0 FAIL over 21 runs, completion 21 of 21. Sharp cells 0 HALTs in 9 runs (at least 1 in all 18 before). Curved cells unchanged, 8 stall latches.
+- **No gain on the construction site**: 12.0 false latches per session against 12.2; leg 3 latched 31.9 % against 27.4 %, not tested against run-to-run spread.
+- **Not re-run**: round trips, two-ramp trip, delivery mission.
+
 ## Floor 2: two-floor under-construction building (2026-09-20)
 
 `construction_site.sdf` now continues past Floor 1 (`elevated_level`) with a second, 3.2 m higher storey. Full design, dimensions with

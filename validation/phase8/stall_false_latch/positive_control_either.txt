@@ -1,0 +1,23 @@
+
+################ detector: either ################
+NORMAL sessions (n=6): every latch is scored against ground truth
+  session                             leg3 s  ok  latches  false  leg3 latches  leg3 false  leg3 stalled s
+  either_normal_loaded_91.npz            132   T       12     12             6           6              42
+  either_normal_loaded_93.npz            132   T       12     12             6           6              42
+  either_normal_loaded_95.npz            132   T       12     12             6           6              42
+  either_normal_unloaded_92.npz          132   T       11     11             6           6              42
+  either_normal_unloaded_94.npz          134   T       14     14             6           6              43
+  either_normal_unloaded_96.npz          131   T       11     11             6           6              42
+  mean leg-3 duration (s)                     132.1  (sd 0.9)
+  mean latches / session                       12.0  (sd 1.1)
+  mean FALSE latches / session                 12.0  (sd 1.1)
+  mean FALSE latches in leg 3 / session         6.0  (sd 0.0)
+  mean seconds stall-latched in leg 3          42.1  (sd 0.5)
+  fraction of leg-3 time spent stall-latched: 31.9%   completed: 6/6
+  FALSE latches by phase / motion type (all sessions): leg1 straight: 12, leg2 straight: 24, leg3-descent straight: 18, leg3-platform straight: 18
+FREEZE sessions (n=6); positive control = commanded-and-blocked episodes (ground truth)
+  event           detected/scorable    95% Wilson CI   latency s (median / max)
+  straight_raw            6/6           61-100%                  5.0 / 5.0   (spawn failures 0)
+  arc                    13/13          77-100%                  4.9 / 5.3   (spawn failures 0)
+  taper                   6/6           61-100%                  5.0 / 5.0   (spawn failures 0)
+  ALL                    25/25          87-100%      justified latches total: 73

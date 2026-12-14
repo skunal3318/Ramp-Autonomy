@@ -6,29 +6,37 @@ retrospective. Every result below follows the ground-truth methodology in `valid
 
 ## The 7-cell matrix
 
-Re-run on the current code on 2026-12-10: six runs per cell, 42 in all, on a quiet host on mains power (real-time factor 0.998-1.000).
-Criteria were written before the run. Full record: `validation/phase8/matrix_head/README.md`.
+Run on 2026-12-14 on the current code: three runs per cell, 21 in all, on a quiet host on mains power (real-time factor 0.998-1.000).
+Criteria were written before the run. Full record: `validation/phase8/stall_false_latch/README.md`.
 
-![Verdict grid for the 7-cell matrix on the current code: every cell MARGINAL by its median run, each annotated with the verdicts of its six runs, its HALT range and max ground-truth lateral offset](images/results/matrix_result.png)
+![Verdict grid for the 7-cell matrix on the current code: the three sharp cells and curved / 0.45 / unloaded PASS by their median run, the other three curved cells MARGINAL, each annotated with the verdicts of its three runs, its HALT range and max ground-truth lateral offset](images/results/matrix_result.png)
 *Sharp-world unloaded was only tested at normal friction; sharp loaded was tested at both, since loaded climbing is where this project's friction floor actually binds.*
 
-| Cell | Verdicts over 6 runs | HALTs per run | Max \|y\| |
-|---|---|---|---|
-| sharp / normal friction / unloaded | 6 MARGINAL | 1, 1, 1, 1, 2, 1 | 0.02 m |
-| sharp / normal friction / loaded | 6 MARGINAL | 1, 1, 1, 1, 1, 1 | 0.02 m |
-| sharp / 0.45 friction / loaded | 6 MARGINAL | 1, 1, 1, 1, 1, 1 | 0.02 m |
-| curved / normal friction / unloaded | 2 PASS, 4 MARGINAL | 1, 1, 0, 0, 1, 1 | 0.02 m |
-| curved / 0.45 friction / unloaded | 2 PASS, 4 MARGINAL | 1, 1, 0, 1, 0, 1 | 0.04 m |
-| curved / normal friction / loaded | 1 PASS, 5 MARGINAL | 1, 1, 1, 1, 1, 0 | 0.02 m |
-| curved / 0.45 friction / loaded | 1 PASS, 5 MARGINAL | 0, 1, 1, 2, 1, 1 | 0.02 m |
+| Cell | Verdicts over 3 runs | HALTs per run | HALTs per run before the fix (6 runs) | Max \|y\| |
+|---|---|---|---|---|
+| sharp / normal / unloaded | 3 PASS | 0, 0, 0 | 1, 1, 1, 1, 2, 1 | 0.05 m |
+| sharp / normal / loaded | 3 PASS | 0, 0, 0 | 1, 1, 1, 1, 1, 1 | 0.02 m |
+| sharp / 0.45 / loaded | 3 PASS | 0, 0, 0 | 1, 1, 1, 1, 1, 1 | 0.02 m |
+| curved / normal / unloaded | 1 PASS, 2 MARGINAL | 1, 1, 0 | 1, 1, 0, 0, 1, 1 | 0.02 m |
+| curved / 0.45 / unloaded | 2 PASS, 1 MARGINAL | 0, 1, 0 | 1, 1, 0, 1, 0, 1 | 0.02 m |
+| curved / normal / loaded | 1 PASS, 2 MARGINAL | 1, 1, 0 | 1, 1, 1, 1, 1, 0 | 0.02 m |
+| curved / 0.45 / loaded | 3 MARGINAL | 1, 1, 1 | 0, 1, 1, 2, 1, 1 | 0.02 m |
 
-6 PASS, 36 MARGINAL, 0 FAIL; every cell is MARGINAL by its median run. All 42 runs pass the ground-truth ascent gate, reach the descent and
-stay on the centerline. Completion (ground-truth descent travel of at least 4.5 m) was measured on 21 of the runs and is 21 of 21, travel
-5.55-5.79 m; the other 21 ran without the trace that measures it.
+13 PASS, 8 MARGINAL, 0 FAIL. All 21 runs pass the ground-truth ascent gate, reach the descent, stay on the centerline and complete it
+(ground-truth descent travel 5.58-5.80 m against the 4.5 m criterion).
 
-No cell passes reliably, and the reason is one thing. All 40 HALTs logged across the 42 runs are motion-stall latches, none is slip or
-margin, and the two that were checked against ground truth are false: the chassis had moved 1.23 m and 1.26 m in the 5 s before the latch.
-It is the stall detector's known blind spot on straight travel over a flat floor (`known-limitations.md`).
+The sharp world passes in 9 of 9 runs. The curved world does not pass reliably: its 8 HALTs are all motion-stall latches on a moving robot,
+the stall detector's blind spot on straight travel over a flat floor (`known-limitations.md`). The curved counts sit inside the spread of
+the matrix before the fix, so the curved PASS verdicts are not an improvement.
+
+### Before the stall detector fix (2026-12-10)
+
+Six runs per cell, 42 in all: 6 PASS, 36 MARGINAL, 0 FAIL, every cell MARGINAL by its median run, completion 21 of 21 on the runs that
+recorded the trace. All 40 HALTs were motion-stall latches, and the two checked against ground truth were false: the chassis had moved
+1.23 m and 1.26 m in the 5 s before the latch. On the sharp world the cause was the detector reading only `/scan_360`, which had the
+minimum 30 beams and a mean change of 0.028 m while `/scan` read 0.144 m. The detector now takes movement from either LiDAR; the change
+kept 25 of 25 forced freezes (worst latency 5.3 s) and the real wedge. It did nothing for the construction site, where false latches stayed
+at 12.0 per session against 12.2. Record: `validation/phase8/matrix_head/README.md`.
 
 ### The earlier matrix (2026-09-20)
 
