@@ -1,0 +1,61 @@
+== mr_loaded.json: ok=True  legs:
+   L1: action result status 4; odom_disp 26.495 GT 26.493 (GT-odom -0.002) final gz [27.493, -0.002, 0.275] ok=True
+   L2: reached target; odom_disp 27.076 GT 27.03 (GT-odom -0.046) final gz [54.523, 0.001, 3.475] ok=True
+   L3: reached target; odom_disp 21.49 GT 21.442 (GT-odom -0.048) final gz [75.965, 0.002, 6.675] ok=True
+   L4: reached target; odom_disp -27.602 GT -27.663 (GT-odom -0.061) final gz [48.605, 0.001, 3.475] ok=True
+   L5: reached target; odom_disp -26.001 GT -26.07 (GT-odom -0.069) final gz [22.535, -0.001, 0.275] ok=True
+== /ramp_state transitions (pitch: negative = nose up):
+   t=   37.6   APPROACH -> HALT       pitch=   0.00 vx= 0.555 odom_x= 18.08 gz=(18.73, z=0.275) bp_dist=-1.0 conf=0.31
+   t=   37.8       HALT -> APPROACH   pitch=   0.00 vx= 0.236 odom_x= 18.17 gz=(19.17, z=0.275) bp_dist=-1.0 conf=0.3
+   t=   37.9   APPROACH -> HALT       pitch=   0.00 vx= 0.121 odom_x= 18.19 gz=(19.17, z=0.275) bp_dist=-1.0 conf=0.31
+   t=   47.9       HALT -> APPROACH   pitch=   0.00 vx= 0.000 odom_x= 18.20 gz=(19.2, z=0.275) bp_dist=0.11 conf=0.93
+   t=   69.1   APPROACH -> ASCENT     pitch=  -5.21 vx= 0.449 odom_x= 27.26 gz=(28.23, z=0.299) bp_dist=-1.0 conf=0.83
+   t=   99.7     ASCENT -> TRANSITION pitch= -16.00 vx= 0.350 odom_x= 37.54 gz=(38.41, z=3.094) bp_dist=0.26 conf=0.97
+   t=  108.0 TRANSITION -> EXIT       pitch=  -4.94 vx= 0.200 odom_x= 39.17 gz=(40.05, z=3.446) bp_dist=0.2 conf=0.96
+   t=  114.6       EXIT -> HALT       pitch=   0.00 vx= 0.554 odom_x= 42.21 gz=(42.97, z=3.475) bp_dist=0.11 conf=0.93
+   t=  124.6       HALT -> EXIT       pitch=   0.00 vx= 0.000 odom_x= 42.31 gz=(43.26, z=3.475) bp_dist=-1.0 conf=0.89
+   t=  129.9       EXIT -> HALT       pitch=   0.00 vx= 0.552 odom_x= 44.41 gz=(45.32, z=3.475) bp_dist=4.89 conf=0.1
+   t=  139.9       HALT -> EXIT       pitch=   0.00 vx= 0.000 odom_x= 44.52 gz=(45.47, z=3.475) bp_dist=4.91 conf=0.12
+   t=  145.2       EXIT -> HALT       pitch=   0.00 vx= 0.546 odom_x= 46.59 gz=(47.23, z=3.475) bp_dist=-1.0 conf=0.1
+   t=  155.2       HALT -> EXIT       pitch=   0.00 vx= 0.000 odom_x= 46.70 gz=(47.65, z=3.475) bp_dist=-1.0 conf=0.11
+   t=  175.1       EXIT -> ASCENT     pitch=  -5.16 vx= 0.538 odom_x= 55.26 gz=(56.16, z=3.497) bp_dist=0.15 conf=0.93
+   t=  205.4     ASCENT -> TRANSITION pitch= -16.00 vx= 0.350 odom_x= 65.44 gz=(66.3, z=6.272) bp_dist=0.47 conf=0.95
+   t=  214.4 TRANSITION -> EXIT       pitch=  -4.89 vx= 0.200 odom_x= 67.20 gz=(68.08, z=6.65) bp_dist=0.13 conf=0.94
+   t=  261.4       EXIT -> DESCENT    pitch=   5.29 vx= 0.532 odom_x= 66.87 gz=(68.15, z=6.654) bp_dist=-1.0 conf=0.83
+   t=  270.2    DESCENT -> HALT       pitch=  16.00 vx= 0.312 odom_x= 64.05 gz=(65.45, z=6.028) bp_dist=-1.0 conf=0.1
+   t=  274.5       HALT -> DESCENT    pitch=  16.00 vx= 0.000 odom_x= 64.01 gz=(65.17, z=5.947) bp_dist=-1.0 conf=0.11
+   t=  304.1    DESCENT -> EXIT       pitch=   4.71 vx= 0.350 odom_x= 55.04 gz=(56.18, z=3.499) bp_dist=0.14 conf=0.92
+   t=  325.9       EXIT -> HALT       pitch=   0.00 vx= 0.567 odom_x= 45.28 gz=(46.65, z=3.475) bp_dist=0.36 conf=0.92
+   t=  336.0       HALT -> EXIT       pitch=   0.00 vx= 0.000 odom_x= 45.17 gz=(46.31, z=3.475) bp_dist=-1.0 conf=0.91
+   t=  341.2       EXIT -> HALT       pitch=   0.00 vx= 0.536 odom_x= 42.99 gz=(44.56, z=3.475) bp_dist=-1.0 conf=0.93
+   t=  351.3       HALT -> EXIT       pitch=   0.00 vx= 0.000 odom_x= 42.90 gz=(44.05, z=3.475) bp_dist=-1.0 conf=0.92
+   t=  356.6       EXIT -> HALT       pitch=   0.00 vx= 0.546 odom_x= 40.72 gz=(42.22, z=3.475) bp_dist=0.11 conf=0.95
+   t=  366.7       HALT -> EXIT       pitch=   0.00 vx= 0.000 odom_x= 40.62 gz=(41.77, z=3.475) bp_dist=1.12 conf=0.89
+   t=  370.9       EXIT -> DESCENT    pitch=   5.01 vx= 0.538 odom_x= 38.99 gz=(40.19, z=3.454) bp_dist=-1.0 conf=0.81
+   t=  372.8    DESCENT -> HALT       pitch=  10.65 vx= 0.286 odom_x= 38.35 gz=(39.56, z=3.378) bp_dist=-1.0 conf=0.77
+   t=  373.4       HALT -> DESCENT    pitch=  10.67 vx= 0.000 odom_x= 38.33 gz=(39.46, z=3.363) bp_dist=-1.0 conf=0.79
+   t=  382.0    DESCENT -> HALT       pitch=  16.00 vx= 0.332 odom_x= 36.33 gz=(37.57, z=2.853) bp_dist=-1.0 conf=0.1
+   t=  392.0       HALT -> DESCENT    pitch=  16.00 vx= 0.000 odom_x= 36.28 gz=(37.38, z=2.798) bp_dist=-1.0 conf=0.1
+   t=  397.5    DESCENT -> HALT       pitch=  16.00 vx= 0.307 odom_x= 35.28 gz=(36.41, z=2.521) bp_dist=0.14 conf=0.92
+   t=  397.7       HALT -> DESCENT    pitch=  16.00 vx= 0.000 odom_x= 35.24 gz=(36.41, z=2.521) bp_dist=-1.0 conf=0.0
+   t=  398.1    DESCENT -> HALT       pitch=  16.00 vx= 0.081 odom_x= 35.23 gz=(36.41, z=2.521) bp_dist=-1.0 conf=0.0
+   t=  398.8       HALT -> DESCENT    pitch=  16.00 vx= 0.000 odom_x= 35.23 gz=(36.31, z=2.49) bp_dist=-1.0 conf=0.0
+   t=  426.4    DESCENT -> EXIT       pitch=   4.78 vx= 0.322 odom_x= 27.15 gz=(28.31, z=0.306) bp_dist=-1.0 conf=0.91
+== labels vs physical motion (ground-truth dz/dt, +-1.6 s window):
+     APPROACH: climbing 1, level 117   (samples at 2 Hz)
+       ASCENT: climbing 121   (samples at 2 Hz)
+   TRANSITION: climbing 24, level 10   (samples at 2 Hz)
+         EXIT: climbing 1, level 267   (samples at 2 Hz)
+      DESCENT: descending 156, level 10   (samples at 2 Hz)
+         HALT: descending 4, level 167   (samples at 2 Hz)
+   no mislabelled samples
+== live controller parameters vs the profile of the current state (samples where the state has been unchanged >= 2.0 s):
+     APPROACH -> flat_mode        111/111 samples carry the expected profile; ax_max 2.00..2.00
+         HALT -> halt_mode        132/132 samples carry the expected profile; ax_max 2.00..2.00
+       ASCENT -> ramp_mode        113/113 samples carry the expected profile; ax_max 2.00..2.00
+   TRANSITION -> transition_mode  26/26 samples carry the expected profile; ax_max 2.00..2.00
+         EXIT -> flat_mode        228/228 samples carry the expected profile; ax_max 2.00..2.00
+      DESCENT -> descent_mode     141/141 samples carry the expected profile; ax_max 0.40..1.15
+== sim RTF from /clock (5 s windows, n=87): mean 0.994 median 0.994 min 0.988 max 0.998
+   by state at window end: APPROACH 0.995 (n=11), HALT 0.994 (n=16), ASCENT 0.994 (n=12), TRANSITION 0.995 (n=3), EXIT 0.993 (n=28), DESCENT 0.992 (n=17)
+== HALT events: 13   health: {'n': 18, 'min_rtf': 0.989, 'mean_rtf': 0.993, 'max_load1': 5.89, 'n_low_rtf': 0, 'starved': False, 'lost_nodes': [], 'lost_at': None}

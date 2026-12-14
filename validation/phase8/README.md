@@ -44,6 +44,7 @@ Open, or still the current answer:
 
 | | |
 |---|---|
+| `missions_either/` | Round trips, two-ramp trips, ramp-2 traversal and delivery mission re-run on the either-LiDAR stall detector |
 | `matrix_head/` | The 7-cell matrix before the stall detector fix, six runs per cell, and why every cell was MARGINAL |
 | `stall_false_latch/` | Why the stall detector false-latches on straight travel: a beam-count fix that failed, an either-LiDAR fix that cleared the sharp world, and the current matrix |
 | `slip_rate/` | What actually costs the real-time factor, and who it belongs to |

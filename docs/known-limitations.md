@@ -99,6 +99,10 @@ round" status as of 2026-09-20, plus later items opened since.
   `HG_LOW_RTF=0.85` for that reason, with the hard `min < 0.85` clause and the load clause still in force. The setting used for the three
   delivery runs was not recorded. Floor-1 round trips ran at 0.92-0.95 and do not need it.
 
+  **Those driving figures did not recur.** On 2026-12-14 the two-ramp trips and three delivery missions ran at a mean of 0.988-0.995, lowest
+  sample 0.968, and the Floor-1 round trips at 0.999 (`validation/phase8/missions_either/`). Why it rose from 0.90-0.92 was not investigated;
+  the September runs carried a heavier recording probe, which is one candidate.
+
   **Power state matters more than any of this.** The same machine on battery, with the governor at `powersave` and the cores held near 1 GHz
   against a 4.4 GHz maximum, runs the full stack at **0.48-0.51**. If you report a real-time factor, say whether the machine was plugged in.
 

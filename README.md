@@ -304,10 +304,12 @@ That session also ran the four loaded cells at sample size: 48 of 48 completions
 
 | | Loaded (100 kg, +0.1 m CG) | Unloaded |
 |---|---|---|
-| Leg verification | 110% | 110% |
-| HALT events | 14 | 34 |
+| Leg verification | 100% | 100% |
+| HALT events | 13 | 14 |
 | Min stability margin | **0.463** | **0.872** |
-| Final ground-truth pose | (2.12, −0.88) | (1.95, −0.10) |
+| Final ground-truth pose | (2.05, +0.84) | (2.10, 0.00) |
+
+One guarded run each on 2026-12-14, on the current stall detector. Earlier sessions ranged 13–22 HALTs loaded and 21–40 unloaded.
 
 That **0.463** margin floor is bit-identical across every loaded run this project has ever logged - and 0.872 across every unloaded one. Neither
 has moved once through any fix in the retrospective.
@@ -316,8 +318,9 @@ has moved once through any fix in the retrospective.
 
 **3 of 3 clean guarded runs pass.** Gate → ramp 1 → Floor 1 → ramp 2 → Floor 2 → delivery pad → release → turn → back down both ramps → gate.
 
-Every leg inside its ground-truth-vs-odometry gate, worst case **−0.049 m over a 27 m leg**. The payload landed on the dock every time, at
-y = 0.72–0.88 m of the dock's 0.44–1.44 m span. Adding the release destabilized nothing else.
+Every leg is inside its ground-truth-vs-odometry gate of 4 % of the leg. The loaded ramp ascents use a good part of it, up to **−0.68 m
+against about 1.08 m**; that came with the side-chute payload and is recorded in [`docs/results.md`](docs/results.md). The payload landed on
+the dock every time, at y = 0.74–0.79 m of the dock's 0.44–1.44 m span. Re-run on 2026-12-14 on the current stall detector.
 
 <div align="center">
 <img src="docs/images/hero/delivery.png" alt="The Floor 2 delivery area with the marked drop pad" width="48%">

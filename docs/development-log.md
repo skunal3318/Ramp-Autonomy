@@ -1588,6 +1588,13 @@ unloaded ok 103% (31 / 15; (1.95, -0.14)). Full tables, samples, instrument amen
 - **No gain on the construction site**: 12.0 false latches per session against 12.2; leg 3 latched 31.9 % against 27.4 %, not tested against run-to-run spread.
 - **Not re-run**: round trips, two-ramp trip, delivery mission.
 
+## Round trips and missions on the changed stall detector (2026-12-14)
+
+- **Why**: the detector change sits in the HALT path of every construction-site result; those were last measured before it. Criteria written first (`validation/phase8/missions_either/PREREGISTRATION.md`).
+- **Result**: all gated criteria met. Floor-1 round trips all legs ok, margins 0.463 / 0.872, HALTs 13 loaded / 14 unloaded (13-22 / 21-40 before). Two-ramp trips 5 of 5 legs, no mislabelled state samples, HALTs 12 / 13. Ramp-2 traversal PASS, 6 HALTs (14 before). Delivery 3 of 3, payload on the dock at y = 0.74-0.79 m, HALTs 12, 15, 12 (9-10 before).
+- **Found stale**: the published -0.049 m worst delivery leg disagreement was from the top-mount payload; with the side chute it is up to -0.68 m, inside the 4 % gate. Real-time factor while driving was 0.99, not 0.90-0.92; cause not investigated.
+- **Script fault**: `floor2/ramp2_traversal_test.py` crashed in its CSV writer before a verdict, on a column list older than the recorder. Fixed, run repeated once, recorded as an amendment.
+
 ## Floor 2: two-floor under-construction building (2026-09-20)
 
 `construction_site.sdf` now continues past Floor 1 (`elevated_level`) with a second, 3.2 m higher storey. Full design, dimensions with

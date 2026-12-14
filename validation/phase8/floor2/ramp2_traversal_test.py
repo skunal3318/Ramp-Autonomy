@@ -49,7 +49,7 @@ def main():
     gz = node.last_gz
     rows = node.rows
     with open(OUT, 'w', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=['t', 'tag', 'state', 'pitch', 'margin', 'slip', 'odom_x', 'odom_y', 'gz_x', 'gz_y', 'gz_z']); w.writeheader()
+        w = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for r in rows for k in r)) or ['t'], restval=''); w.writeheader()   # the recorder's own columns
         for r in rows: w.writerow(r)
     # ground-truth lateral excursion from Floor 1 east portion onward (gz x >= 50) and z profile
     late = [abs(float(r['gz_y'])) for r in rows if r.get('gz_x') not in (None, '') and float(r['gz_x']) >= 50.0]

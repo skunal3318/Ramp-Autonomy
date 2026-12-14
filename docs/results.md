@@ -53,15 +53,20 @@ the original geometry with the corrected turn procedure: loaded 103% leg verific
 The realistic construction site (gate -> laydown -> ramp 1 -> elevated level -> arc-turn -> ramp 1 down -> gate), full stack live, every leg
 gated on ground truth vs. EKF displacement.
 
+Re-run on 2026-12-14 on the current stall detector, one guarded run each, criteria written first (`validation/phase8/missions_either/`):
+
 | | Loaded (100 kg, +0.1 m CG) | Unloaded |
 |---|---|---|
-| Leg verification | 110% | 110% |
-| HALT events | 14 | 34 |
+| Leg verification | 100% | 100% |
+| HALT events | 13 | 14 |
 | Min stability margin | **0.463** | **0.872** |
-| Final ground-truth pose | (2.12, -0.88) | (1.95, -0.10) |
+| Final ground-truth pose | (2.05, +0.84) | (2.10, 0.00) |
+
+Before the detector change the same trips gave 110% leg verification, 14 and 34 HALTs, and final poses (2.12, -0.88) and (1.95, -0.10);
+across earlier sessions HALTs ranged 13-22 loaded and 21-40 unloaded. The unloaded count is now below that range on one run.
 
 The stability margin floor is bit-identical across every loaded run this project has ever logged, and every unloaded run - it has not moved
-once through any of the fixes described in `retrospective.md`. Loaded leg-4 lateral drift (-0.88 m here) sits inside the characterized
+once through any of the fixes described in `retrospective.md`. Loaded leg-4 lateral drift (0.84 m here) sits inside the characterized
 distribution: 8 independent fresh-launch trials gave min 0.526 m, max 2.535 m, mean 1.263 m, sample standard deviation 0.695 m - a converged but
 inherently wide spread, roughly 5x between smallest and largest trial. The drift is large enough that this project's own margining convention
 (max observed excursion + 1.5 m buffer = 4.035 m) exceeds the access road's own half-width (3.05 m), which is why three props originally placed
@@ -69,16 +74,17 @@ near the gate were removed permanently rather than re-margined against more data
 
 ## Floor 2 and the two-ramp site
 
-Ramp-2 traversal to Floor 2, empty payload: PASS. Every leg physically verified against ground truth (0.008-0.034 m disagreement against a 0.5
-m tolerance). Final ground-truth pose (76.53, 0.000, 6.675) - 7.5 m onto Floor 2 at the correct height. Max lateral drift from Floor 1's east
-section onward: 0.000 m. Minimum clearance to any Floor-2 object along the real path: 1.98 m.
+Ramp-2 traversal to Floor 2, empty payload: PASS. Every leg physically verified against ground truth (0.003-0.039 m disagreement against a 0.5
+m tolerance). Final ground-truth pose (76.55, 0.000, 6.675) - 7.5 m onto Floor 2 at the correct height. Max lateral drift from Floor 1's east
+section onward: 0.000 m, 6 HALTs (14 before the detector change). Minimum clearance to any Floor-2 object along the real path: 1.98 m, measured
+on the earlier run.
 
-Floor-1-only round trips, rerun on the Floor-2 world as a zero-regression check: loaded 110% leg verification, 14 HALTs, margin 0.463, final
-pose (2.12, -0.88); unloaded 110%, 34 HALTs, margin 0.872, final pose (1.95, -0.10) - identical to the pre-Floor-2 numbers above.
+A full two-ramp Nav2/MPPI-driven trip (gate -> ramp 1 -> Floor 1 -> ramp 2 -> Floor 2 -> turn -> ramp 2 down -> ramp 1 down -> gate) completed
+5 of 5 legs in both payload configurations, with `/ramp_state` correctly labeling both climbs ASCENT and both descents DESCENT - zero
+mislabeled samples against ground-truth vertical velocity. Ground truth against odometry -0.078 to -0.002 m per leg; 12 HALTs unloaded, 13
+loaded (13 and 12 before).
 
-After the multi-ramp state-machine fix (see `retrospective.md`), a full two-ramp Nav2/MPPI-driven trip (gate -> ramp 1 -> Floor 1 -> ramp 2 ->
-Floor 2 -> turn -> ramp 2 down -> ramp 1 down -> gate) completed 5 of 5 legs in both payload configurations, with `/ramp_state` correctly
-labeling both climbs ASCENT and both descents DESCENT - zero mislabeled samples against ground-truth vertical velocity.
+All of the above re-run on 2026-12-14 on the current stall detector (`validation/phase8/missions_either/`).
 
 ## The delivery mission
 
@@ -86,9 +92,14 @@ The full loaded round trip with an actual payload release: gate -> ramp 1 -> Flo
 ramp 2 down -> Floor 1 -> ramp 1 down -> gate, driven by `payload_delivery_node.py` watching the robot's own EKF pose and triggering release
 after a 1 s dwell in the delivery zone.
 
-**3 of 3 clean guarded runs pass.** Every leg inside its ground-truth-vs-odometry gate (worst case -0.049 m over a 27 m leg). The payload landed
-on the delivery dock every time, at y = 0.72-0.88 m of the dock's 0.44-1.44 m span. HALT count (9-10) and real-time factor (~0.90) matched the
-loaded full trip without the delivery event - adding the release did not destabilize anything else.
+**3 of 3 clean guarded runs pass** (2026-12-14, current stall detector, `validation/phase8/missions_either/`). Every leg is inside its
+ground-truth-vs-odometry gate of 4 % of the leg. The payload landed on the delivery dock every time, at y = 0.74-0.79 m of the dock's
+0.44-1.44 m span. HALTs 12, 15 and 12; real-time factor 0.99.
+
+The loaded ramp ascents now disagree with odometry by much more than they used to: -0.35, -0.68 and -0.38 m on ramp 1 and -0.10, -0.63 and
+-0.20 m on ramp 2, against a gate of about 1.08 m on those legs. That came with the side-chute payload, not the detector: the mission re-run
+after the chute redesign already had -0.49 and -0.44 m (`validation/phase8/payload_chute/README.md`). With the earlier top-mount payload the
+three runs gave a worst case of -0.049 m, landing at y = 0.72-0.88 m, 9-10 HALTs and a real-time factor near 0.90.
 
 ## Chassis mesh swap (public-showcase, cosmetic only)
 
