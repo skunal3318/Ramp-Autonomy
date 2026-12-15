@@ -32,6 +32,33 @@ Ground truth against odometry, per leg:
 Final ground-truth poses: round trip loaded (2.05, +0.84), unloaded (2.10, 0.00).
 Loaded leg-4 lateral drift 0.84 m, inside the characterized 0.526-2.535 m.
 
+## Why the delivery legs disagree with odometry
+`analyze_leg_disagreement.py`, output in `leg_disagreement.txt`. Recorded data only, no
+new runs. On the flat stretches of the two ascent legs, steady driving, 2 s windows:
+
+| run | payload | odometry over-read | mean commanded yaw rate | ground-truth y | legs 2+3 gap |
+|---|---|---|---|---|---|
+| delivery 1 | side chute | 1.53 % | +0.018 rad/s | -0.12..+0.03 m | -0.45 m |
+| delivery 2 | side chute | 4.38 % | +0.065 rad/s | -0.15..-0.10 m | -1.31 m |
+| delivery 3 | side chute | 2.23 % | +0.032 rad/s | -0.11..0.00 m | -0.58 m |
+| chute re-run (`../payload_chute/mission_rerun/`) | side chute | 3.11 % | +0.047 rad/s | -0.10..-0.06 m | -0.93 m |
+| two-ramp, loaded | centreline | 0.18 % | 0.000 rad/s | 0.00..+0.01 m | -0.09 m |
+| two-ramp, unloaded | none | 0.32 % | 0.000 rad/s | 0.00..+0.01 m | -0.13 m |
+| delivery, top-mount (`../delivery/run7_mission/`) | centreline | 0.02 % | -0.001 rad/s | 0.00 m | -0.10 m |
+
+With the chute payload the robot sits 0.10-0.15 m off the centreline, the controller
+holds a constant yaw-rate correction, and odometry over-reads by 1.5-4.4 %, more the
+harder it steers. The gap builds on the flat floors, not on the ramps. HALT stops and
+restarts on the flat add -0.14 to -0.28 m per run, against about zero with a centreline
+payload.
+
+Inferred, not measured: the payload is off the centreline on the left-side chute, the
+wheel loads are uneven and the lighter side slips. Per-wheel slip was not looked at.
+
+This rules out the host as the cause. `../payload_chute/README.md` thought a starved run
+(real-time factor 0.879) the likelier explanation for its -0.49 m; the same thing
+happens here at 0.99.
+
 ## What changed against the earlier runs
 - HALTs are lower on the unloaded round trip (14 against 21-40) and the ramp-2
   traversal (6 against 14), about the same on the two-ramp trips, and higher on the
@@ -46,5 +73,5 @@ a verdict (see the amendment in `PREREGISTRATION.md`). The script's column list 
 fixed and the run repeated once.
 
 ## Files
-`run_missions.sh` (driver), `analysis_mr_*.txt` (`fsm_multiramp/analyze_run.py` output).
+`run_missions.sh` (driver), `analyze_leg_disagreement.py` and `leg_disagreement.txt`, `analysis_mr_*.txt` (`fsm_multiramp/analyze_run.py` output).
 Raw logs are in `run_logs/`, not tracked.

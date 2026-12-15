@@ -34,6 +34,11 @@ round" status as of 2026-09-20, plus later items opened since.
   transfer at all, because DiffDrive imposes deceleration without passing force through the wheel joints (`validation/phase8/load_transfer/`),
   so the 2.0 m/s^2 ceiling, about 81 % of the nominal slip limit on the 16 degree ramp, stays underived
   ([#25](https://github.com/skunal3318/Ramp-Autonomy/issues/25)).
+- **Odometry over-reads by 1.5-4.4 % with the payload on the side chute.** On the delivery mission the robot tracks 0.10-0.15 m off the
+  centreline on flat floors while the controller holds a constant yaw-rate correction, and ground truth falls behind odometry by up to
+  0.68 m on a 27 m leg, 63 % of that leg's gate. With a centreline payload the over-read is 0.2 %. The uneven wheel load from the off-centre
+  payload is the likely cause; per-wheel slip was not measured. Nothing fails, but the margin depends on how hard the robot happens to
+  steer (`validation/phase8/missions_either/`).
 - **The local costmap describes a robot smaller than the robot.** `robot_radius` is 0.45 m against 0.559 m to the outermost wheel point, and
   `inflation_radius` is 0.4 m. `CostCritic` runs with `consider_footprint: false`, so that circle is the controller's whole collision model.
   No validated run drives near an obstacle, so nothing published depends on it

@@ -103,6 +103,11 @@ Payload: `released: True`, `payload_landed: on_dock: True` - started at world `(
 design's secured position exactly) and settled at `(77.91, 0.79, 6.75)`, inside the dock's span (0.3-0.9) and within
 0.02 m of the computed `DOCK_Z` (6.732). 19 HALTs (same order as other validated runs, 17-20).
 
+**Correction (2026-12-15): it is the chute payload, not the host.** Three delivery missions at a real-time factor of 0.99 show the same
+thing, -0.35 to -0.68 m on L2. With the payload on the side chute the robot sits 0.10-0.15 m off the centreline, the controller holds a
+constant yaw-rate correction, and odometry over-reads by 1.5-4.4 % on flat driving; with a centreline payload it is 0.2 %. This run itself
+reads 3.11 %. See `../missions_either/README.md`.
+
 ## 5. Visuals
 
 `docs/images/payload_chute/`: `chute_secured.png`/`chute_secured_wide.png` (the payload riding tilted in the side

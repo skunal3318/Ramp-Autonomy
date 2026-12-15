@@ -1595,6 +1595,12 @@ unloaded ok 103% (31 / 15; (1.95, -0.14)). Full tables, samples, instrument amen
 - **Found stale**: the published -0.049 m worst delivery leg disagreement was from the top-mount payload; with the side chute it is up to -0.68 m, inside the 4 % gate. Real-time factor while driving was 0.99, not 0.90-0.92; cause not investigated.
 - **Script fault**: `floor2/ramp2_traversal_test.py` crashed in its CSV writer before a verdict, on a column list older than the recorder. Fixed, run repeated once, recorded as an amendment.
 
+## Why the delivery legs disagree with odometry (2026-12-15)
+
+- **Finding**: with the payload on the side chute, odometry over-reads by 1.5-4.4 % on flat driving (four runs); with a centreline payload or none it is 0.02-0.32 % (three runs). The robot sits 0.10-0.15 m off the centreline and the controller holds a constant yaw-rate correction of +0.018 to +0.065 rad/s; the over-read grows with it. Recorded data only (`validation/phase8/missions_either/analyze_leg_disagreement.py`).
+- **Corrects**: the chute write-up blamed a starved host for its -0.49 m. The same effect appears at a real-time factor of 0.99.
+- **Not done**: per-wheel slip not measured; no fix attempted, since it would touch the robot xacro.
+
 ## Floor 2: two-floor under-construction building (2026-09-20)
 
 `construction_site.sdf` now continues past Floor 1 (`elevated_level`) with a second, 3.2 m higher storey. Full design, dimensions with

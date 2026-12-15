@@ -98,7 +98,9 @@ ground-truth-vs-odometry gate of 4 % of the leg. The payload landed on the deliv
 
 The loaded ramp ascents now disagree with odometry by much more than they used to: -0.35, -0.68 and -0.38 m on ramp 1 and -0.10, -0.63 and
 -0.20 m on ramp 2, against a gate of about 1.08 m on those legs. That came with the side-chute payload, not the detector: the mission re-run
-after the chute redesign already had -0.49 and -0.44 m (`validation/phase8/payload_chute/README.md`). With the earlier top-mount payload the
+after the chute redesign already had -0.49 and -0.44 m (`validation/phase8/payload_chute/README.md`). With the payload off the centreline
+the robot tracks 0.10-0.15 m to one side, the controller holds a constant steering correction, and odometry over-reads by 1.5-4.4 % on the
+flat floors, against 0.2 % with a centreline payload (`validation/phase8/missions_either/README.md`). With the earlier top-mount payload the
 three runs gave a worst case of -0.049 m, landing at y = 0.72-0.88 m, 9-10 HALTs and a real-time factor near 0.90.
 
 ## Chassis mesh swap (public-showcase, cosmetic only)

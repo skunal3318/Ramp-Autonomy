@@ -1,0 +1,7 @@
+mission1.json      legs 2+3 gt-odom -0.449 m | steady flat: odometry over-reads 1.53 % over 55 windows, mean commanded yaw rate +0.0181 rad/s, gt y -0.12..+0.03 m | flat HALT stops -0.081 m, restarts -0.063 m
+mission2.json      legs 2+3 gt-odom -1.312 m | steady flat: odometry over-reads 4.38 % over 52 windows, mean commanded yaw rate +0.0649 rad/s, gt y -0.15..-0.10 m | flat HALT stops -0.101 m, restarts -0.174 m
+mission3.json      legs 2+3 gt-odom -0.579 m | steady flat: odometry over-reads 2.23 % over 55 windows, mean commanded yaw rate +0.0315 rad/s, gt y -0.11..-0.00 m | flat HALT stops -0.067 m, restarts -0.101 m
+mr_loaded.json     legs 2+3 gt-odom -0.094 m | steady flat: odometry over-reads 0.18 % over 54 windows, mean commanded yaw rate +0.0002 rad/s, gt y -0.00..+0.01 m | flat HALT stops -0.044 m, restarts +0.050 m
+mr_unloaded.json   legs 2+3 gt-odom -0.127 m | steady flat: odometry over-reads 0.32 % over 55 windows, mean commanded yaw rate +0.0004 rad/s, gt y -0.00..+0.01 m | flat HALT stops -0.002 m, restarts +0.018 m
+mission.json       legs 2+3 gt-odom -0.928 m | steady flat: odometry over-reads 3.11 % over 66 windows, mean commanded yaw rate +0.0468 rad/s, gt y -0.10..-0.06 m | flat HALT stops -0.094 m, restarts -0.083 m
+mission1.json      legs 2+3 gt-odom -0.097 m | steady flat: odometry over-reads 0.02 % over 63 windows, mean commanded yaw rate -0.0007 rad/s, gt y -0.00..+0.00 m | flat HALT stops -0.052 m, restarts +0.028 m
