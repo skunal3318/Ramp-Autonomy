@@ -1,0 +1,7 @@
+sessions: 6 on the detector before the change, 6 on the installed one; completed 6/6 and 6/6
+seconds stall-latched in leg 3 (gated)   before [44.4, 41.3, 42.5, 44.3, 41.9, 41.0] mean 42.6 | installed [40.7, 42.3, 44.2, 41.4, 40.7, 42.8] mean 42.0 | exact Mann-Whitney p = 0.4545
+false latches in leg 3                   before [6, 6, 6, 6, 6, 9] mean 6.5 | installed [5, 6, 6, 6, 5, 6] mean 5.7 | exact Mann-Whitney p = 0.2727
+false latches, whole session             before [14, 14, 14, 15, 14, 16] mean 14.5 | installed [11, 11, 11, 11, 10, 13] mean 11.2 | exact Mann-Whitney p = 0.0022
+leg-3 duration (s)                       before [147.7, 130.6, 131.9, 148.2, 131.5, 130.3] mean 136.7 | installed [125.1, 131.4, 146.0, 130.4, 126.5, 132.7] mean 132.0 | exact Mann-Whitney p = 0.3095
+before: leg 3 latched 31.1 % of its time
+installed: leg 3 latched 31.8 % of its time

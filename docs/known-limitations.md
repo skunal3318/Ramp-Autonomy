@@ -105,8 +105,13 @@ round" status as of 2026-09-20, plus later items opened since.
   delivery runs was not recorded. Floor-1 round trips ran at 0.92-0.95 and do not need it.
 
   **Those driving figures did not recur.** On 2026-12-14 the two-ramp trips and three delivery missions ran at a mean of 0.988-0.995, lowest
-  sample 0.968, and the Floor-1 round trips at 0.999 (`validation/phase8/missions_either/`). Why it rose from 0.90-0.92 was not investigated;
-  the September runs carried a heavier recording probe, which is one candidate.
+  sample 0.968, and the Floor-1 round trips at 0.999 (`validation/phase8/missions_either/`). Why it rose from 0.90-0.92 is not known. Two candidates were
+  tested and ruled out on 2026-12-15: the recording probe is the same in both sets of runs, and the power profile is not it either, since
+  the same trip on `balanced` drove at 0.982. No guarded drive exists between 2026-10-02 and 2026-12-14; `gz-sim` was upgraded in that
+  window, untested.
+
+  **The idle table above is for the `balanced` power profile.** On `performance` the construction site idles at 1.000 in four of four runs
+  against 0.970-0.979 on `balanced`, alternating launches (`validation/phase8/rtf_variance/`). Say which profile a figure was taken on.
 
   **Power state matters more than any of this.** The same machine on battery, with the governor at `powersave` and the cores held near 1 GHz
   against a 4.4 GHz maximum, runs the full stack at **0.48-0.51**. If you report a real-time factor, say whether the machine was plugged in.
@@ -126,13 +131,15 @@ Not open questions - documented properties of this project as scoped, with no pl
 - **No signal in this project can detect a chassis that's genuinely jammed while its wheels keep rotating near their commanded rate, except the
   motion stall detector's LiDAR scan-consistency check** - see `retrospective.md`'s slip-metric section for why `/wheel_slip` and
   `/stability_margin` both structurally cannot see this failure mode.
-- **The motion stall detector false-latches on straight travel**, roughly 12 times per construction-site session. No purely inertial signal can distinguish
+- **The motion stall detector false-latches on straight travel**, roughly 11 times per construction-site session. No purely inertial signal can distinguish
   steady straight motion from a genuinely blocked chassis, and this project's simulated IMU has no sensor noise to even partially compensate
   for with a bias-subtraction scheme (a real gyro would need one; a 0.05 rad/s simulated bias was shown to mask real freezes in testing).
   On the curved ramp world this is what keeps cells at MARGINAL: all 8 HALTs across 21 runs on 2026-12-14 were stall latches. The sharp
   world had the same symptom from a different cause, the detector reading only `/scan_360` when it had barely 30 beams; it now takes
-  movement from either LiDAR and the sharp cells pass 9 of 9. That fix did not help here: the construction site still sees 12.0 false
-  latches per session, and leg 3 spent 31.9 % of its time latched against 27.4 %, a rise that was not tested against run-to-run spread.
+  movement from either LiDAR and the sharp cells pass 9 of 9. On the construction site the fix helps a little: with the
+  two detectors run alternately, six sessions each, false latches fell from 14.5 to 11.2 per session (exact Mann-Whitney p = 0.002), all of
+  it outside leg 3. Leg 3 is unchanged, 42.6 s latched against 42.0 s (p = 0.45). An earlier version of this entry compared batches months
+  apart and reported no gain and a possible leg-3 rise; neither held side by side.
   Counting changed beams as extra movement evidence was tried first and rejected: it cut false latches to 8 per session but latched a
   creeping blocked chassis at 10.1 s and 10.7 s against an 8 s deadline (`validation/phase8/stall_false_latch/`).
 - **`cmd_vel_watchdog_node.py` is a single point of failure for stopping the robot.** If it stops running, nothing publishes the robot's

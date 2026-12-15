@@ -78,15 +78,32 @@ least one in all 18 before. The curved world is unchanged: its 8 HALTs are all s
 latches and sit inside the earlier spread, so the one curved PASS is not an
 improvement.
 
-The construction site did not improve. False latches per normal session are 12.0
-against 12.2 (`positive_control_either.txt`), and leg 3 spent 31.9 % of its time
-latched against 27.4 %, with 6.0 false latches in leg 3 against 4.7 in the installed
-detector's own batch. The replay had predicted about a fifth fewer; live it did not
-happen. Whether the leg-3 rise is the change or run-to-run spread was not tested.
+Against the earlier batch the construction site looked no better: 12.0 false latches
+per normal session against 12.2 (`positive_control_either.txt`), and 31.9 % of leg 3
+latched against 27.4 %. That batch was months old, on another power profile and
+real-time factor, so the two detectors were then run side by side.
+
+### Side by side on the construction site (2026-12-15)
+Twelve normal sessions alternating the two detectors, six each, three loaded and three
+unloaded per arm, `performance` profile, none repeated. Criteria in
+`PREREGISTRATION_LEG3.md`, output in `leg3_ab_analysis.txt`.
+
+| per session | before | installed | exact Mann-Whitney p |
+|---|---|---|---|
+| seconds stall-latched in leg 3 (gated) | 42.6 | 42.0 | 0.45 |
+| false latches in leg 3 | 6.5 | 5.7 | 0.27 |
+| false latches, whole session | 14.5 | 11.2 | 0.002 |
+| leg-3 duration | 136.7 s | 132.0 s | 0.31 |
+
+No difference found in leg 3, so the change did not make it worse. Over the whole
+session the installed detector has fewer false latches in every one of the six
+sessions than the old one has in any (10-13 against 14-16). That is about the fifth the
+replay predicted, and it comes from legs 1 and 2.
 
 ## Where this leaves it
-The sharp-world false latch was a sensor-choice fault and is fixed. The curved
-platform and the construction site still false-latch on straight travel, where both
+The sharp-world false latch was a sensor-choice fault and is fixed, and the same fix
+removes about a fifth of the construction-site latches. The curved platform and the
+rest of the construction site still false-latch on straight travel, where both
 LiDARs read under 0.05 m on a moving robot. That needs a different signal, not a
 different threshold.
 
@@ -96,4 +113,5 @@ different threshold.
   recorded positive-control sessions. It predicted latches up to 4.8 s later and could
   not test them live.
 - `replay_either.py`, `replay_either.txt`: offline replay of the second candidate.
+- `run_leg3_ab.sh`, `analyze_leg3_ab.py`, `leg3_ab_analysis.txt`: the side-by-side sessions.
 - `run_validation.sh`: the live driver for both (`LABEL`, `BASE`). Raw logs are not tracked.

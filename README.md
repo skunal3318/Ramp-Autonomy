@@ -272,7 +272,7 @@ does not pass reliably.** Three runs per cell on the current code: 13 PASS, 8 MA
 All 8 HALTs behind the MARGINAL verdicts are motion-stall latches on the curved world: the stall detector's blind spot on straight travel
 over a flat floor. Four days earlier every cell was MARGINAL for that reason (6 PASS, 36 MARGINAL over 42 runs). On the sharp world the
 detector was reading the one LiDAR that could barely see; it now takes movement from either, and the sharp latch is gone. The curved world
-and the construction site are unchanged by that fix.
+is unchanged by that fix; the construction site sees about a fifth fewer false latches.
 
 <details>
 <summary><b>Per-cell numbers</b></summary>

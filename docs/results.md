@@ -35,8 +35,8 @@ Six runs per cell, 42 in all: 6 PASS, 36 MARGINAL, 0 FAIL, every cell MARGINAL b
 recorded the trace. All 40 HALTs were motion-stall latches, and the two checked against ground truth were false: the chassis had moved
 1.23 m and 1.26 m in the 5 s before the latch. On the sharp world the cause was the detector reading only `/scan_360`, which had the
 minimum 30 beams and a mean change of 0.028 m while `/scan` read 0.144 m. The detector now takes movement from either LiDAR; the change
-kept 25 of 25 forced freezes (worst latency 5.3 s) and the real wedge. It did nothing for the construction site, where false latches stayed
-at 12.0 per session against 12.2. Record: `validation/phase8/matrix_head/README.md`.
+kept 25 of 25 forced freezes (worst latency 5.3 s) and the real wedge. On the construction site, run alternately with the old detector, it cut false
+latches from 14.5 to 11.2 per session and left leg 3 unchanged (`validation/phase8/stall_false_latch/README.md`). Record: `validation/phase8/matrix_head/README.md`.
 
 ### The earlier matrix (2026-09-20)
 

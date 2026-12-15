@@ -55,3 +55,25 @@ whenever the count was not exactly one, so a measurement taken while any second 
 #36 asked whether a hard gate against a noisy quantity should be a soft warning. On this evidence, leave it: the gate is at 0.95 and the worse
 of the two worlds sits 0.025 above it with a 0.0035 run-to-run sd, so it is not close to firing by chance here. The weakness worth fixing was the
 one above, reading the wrong world's stats, and that is now fixed; relaxing the threshold would have hidden it rather than fixed it.
+
+## The power profile explains the idle figure, not the old driving figure (2026-12-15)
+
+The table above was measured on the `balanced` profile (governor `powersave`). Every guarded run since 2026-12-10 used `performance`, and
+on 2026-12-14 the pre-run checks read 0.997-1.000 and the two-floor missions drove at 0.99, against 0.90-0.92 in September. Prediction
+written first in `PREREGISTRATION_PROFILE.md`; driver `profile_ab.sh`; raw data in `profile_ab/`, not tracked.
+
+| arm | construction site, idle, median of each run | |
+|---|---|---|
+| `balanced` | 0.9792, 0.9746, 0.9777, 0.9695 | inside the 2026-12-06 range |
+| `performance` | 1.0000, 1.0000, 1.0000, 1.0000 | lowest window 0.9992 |
+
+Four fresh launches per arm, alternating. The arms do not overlap, so the 0.023 gap between the two worlds reported above is a property
+of the `balanced` profile; on `performance` the construction site idles at real time.
+
+The third prediction failed. One loaded two-ramp trip on `balanced` drove at a mean of **0.982** (lowest sample 0.976), not below 0.95.
+So the profile does not explain why the same trip read 0.88-0.92 in September, when the idle check before it read 0.985 as it does now.
+The recording probe does not explain it either: sample counts in the September and December runs are within 4 %.
+
+What the records do say: every construction-site drive up to 2026-10-02 ran at 0.87-0.95, and every one from 2026-12-14 at 0.98-1.00.
+There is no guarded drive in between. In that window `ros-jazzy-gz-sim-vendor` went from 0.0.10 to 0.0.13 (2026-12-03), the kernel moved
+twice, and the project code changed. None of these was tested, so the cause of the old driving cost is unknown.

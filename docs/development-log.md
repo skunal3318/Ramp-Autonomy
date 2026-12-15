@@ -1601,6 +1601,11 @@ unloaded ok 103% (31 / 15; (1.95, -0.14)). Full tables, samples, instrument amen
 - **Corrects**: the chute write-up blamed a starved host for its -0.49 m. The same effect appears at a real-time factor of 0.99.
 - **Not done**: per-wheel slip not measured; no fix attempted, since it would touch the robot xacro.
 
+## Two follow-ups on the December runs (2026-12-15)
+
+- **Real-time factor and the power profile**: prediction written first (`validation/phase8/rtf_variance/PREREGISTRATION_PROFILE.md`). Construction site idle, four alternating launches per arm: `balanced` 0.970-0.979, `performance` 1.000. So the 2026-12-06 idle table is a `balanced` figure. The third clause failed: a loaded two-ramp trip on `balanced` drove at 0.982, so the profile does not explain the 0.88-0.92 of September. The probe does not either (same sample counts). No guarded drive between 2026-10-02 and 2026-12-14; cause unknown.
+- **Either-LiDAR detector on the construction site, side by side**: criteria written first (`validation/phase8/stall_false_latch/PREREGISTRATION_LEG3.md`). Six sessions per detector, alternating. Leg 3 latched 42.6 s before, 42.0 s installed (p = 0.45): not worse. Whole-session false latches 14.5 to 11.2 (p = 0.002). The earlier "no gain, leg 3 possibly worse" came from comparing against a months-old batch and is corrected.
+
 ## Floor 2: two-floor under-construction building (2026-09-20)
 
 `construction_site.sdf` now continues past Floor 1 (`elevated_level`) with a second, 3.2 m higher storey. Full design, dimensions with
