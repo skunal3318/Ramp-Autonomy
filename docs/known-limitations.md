@@ -141,7 +141,11 @@ Not open questions - documented properties of this project as scoped, with no pl
   it outside leg 3. Leg 3 is unchanged, 42.6 s latched against 42.0 s (p = 0.45). An earlier version of this entry compared batches months
   apart and reported no gain and a possible leg-3 rise; neither held side by side.
   Counting changed beams as extra movement evidence was tried first and rejected: it cut false latches to 8 per session but latched a
-  creeping blocked chassis at 10.1 s and 10.7 s against an 8 s deadline (`validation/phase8/stall_false_latch/`).
+  creeping blocked chassis at 10.1 s and 10.7 s against an 8 s deadline. A 0.5 s persistence gate was tried next and also rejected. The
+  curved latches are single scans that dip to 0.046-0.049 m against the 0.05 m threshold on a moving robot, and ignoring them gave a clean
+  matrix, 21 PASS of 21 with no HALT. But the same gate confirmed that creeping blocked chassis at 8.9 s and 9.1 s, because the installed
+  detector catches it on exactly such a single scan. The 8 s deadline is a harness constant, not a derived requirement; whether it is the
+  right one is open (`validation/phase8/stall_false_latch/`).
 - **`cmd_vel_watchdog_node.py` is a single point of failure for stopping the robot.** If it stops running, nothing publishes the robot's
   actuation topic at all - the robot holds its last command rather than actively stopping, because DiffDrive keeps the last command it was
   given indefinitely. **That is unchanged, and it is the part that matters.** What exists is detection, not a remedy: the watchdog is the only

@@ -28,15 +28,16 @@ THR, MINB = rc.THR, rc.MINB
 scans.D = os.path.join(HERE, 'record_logs')      # analyze_scans takes its directory from argv; point it at the recordings
 
 
-def run(S, z, either):
+def run(S, z, either, persist=0.0):
     """replay_candidates.run with the scan verdict swapped; latch, cooldown, window and yaw override are its own."""
-    if not either:
+    if not either and not persist:
         return rc.run(S, z, None)
     st, sc, s3t, s3 = z['scan_t'], z['scan'], z['scan360_t'], z['scan360']
     it, iy = imu_yaw(S)
     act = S.act
     cmd_since = below_since = latched_since = None
     latched = prev = False
+    still_since = None            # start of the current unbroken run of 'no movement'
     ai = 0
     edges, ticks = [], []
     for now in np.sort(np.r_[st, s3t]):
@@ -59,7 +60,9 @@ def run(S, z, either):
         if no_move and abs(np.interp(now, it, iy) - np.interp(now - rc.YAW_W, it, iy)) >= rc.YAW_TH:
             no_move = False
         commanded5 = cmd_since is not None and now - cmd_since >= rc.WINDOW
-        ticks.append((now, bool(no_move and have and commanded5), commanded5))
+        still_since = (still_since if still_since is not None else now) if no_move else None
+        held = no_move and now - still_since >= persist      # persist = 0 is the rule as installed
+        ticks.append((now, bool(held and have and commanded5), commanded5))
         if latched:
             if (have and not no_move) or (latched_since is not None and now - latched_since >= rc.COOLDOWN):
                 latched, latched_since, result = False, None, False
@@ -68,7 +71,7 @@ def run(S, z, either):
         elif cmd_since is None or now - cmd_since < rc.WINDOW or not have:
             result = False
         else:
-            latched = bool(no_move)
+            latched = bool(held)
             latched_since = now if latched else None
             result = latched
         if result and not prev:

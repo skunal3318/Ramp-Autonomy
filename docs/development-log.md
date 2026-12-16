@@ -1606,6 +1606,14 @@ unloaded ok 103% (31 / 15; (1.95, -0.14)). Full tables, samples, instrument amen
 - **Real-time factor and the power profile**: prediction written first (`validation/phase8/rtf_variance/PREREGISTRATION_PROFILE.md`). Construction site idle, four alternating launches per arm: `balanced` 0.970-0.979, `performance` 1.000. So the 2026-12-06 idle table is a `balanced` figure. The third clause failed: a loaded two-ramp trip on `balanced` drove at 0.982, so the profile does not explain the 0.88-0.92 of September. The probe does not either (same sample counts). No guarded drive between 2026-10-02 and 2026-12-14; cause unknown.
 - **Either-LiDAR detector on the construction site, side by side**: criteria written first (`validation/phase8/stall_false_latch/PREREGISTRATION_LEG3.md`). Six sessions per detector, alternating. Leg 3 latched 42.6 s before, 42.0 s installed (p = 0.45): not worse. Whole-session false latches 14.5 to 11.2 (p = 0.002). The earlier "no gain, leg 3 possibly worse" came from comparing against a months-old batch and is corrected.
 
+## Stall detector: a 0.5 s persistence gate, rejected (2026-12-16)
+
+- **Why**: the curved cells stay MARGINAL on one stall latch per run. Twelve recorded curved runs gave six latches, all false and all a single scan at 0.046-0.049 m against the 0.05 m threshold on a robot that had moved 1.25 m (`validation/phase8/stall_false_latch/curved_dips_analysis.txt`).
+- **Change tried**: latch only after "no movement" has held 0.5 s. Criteria written first (`PREREGISTRATION_PERSIST.md`).
+- **Result**: matrix 21 PASS of 21, no HALT; real wedge still latches; construction-site false latches 8.8 per session against 11.2. Positive control failed: two loaded arc freezes latched at 9.08 s and 8.89 s against 8.0 s. The pinned chassis creeps about 6 degrees over 4 s, and the installed detector catches it on the same kind of single scan the gate ignores. Detector restored (sha256 7e56215a8374a9fa...).
+- **Harness**: the first attempt lost 79 minutes to `ros2 lifecycle get` hanging on an unresponsive ros2 daemon. `run_validation.sh` now calls it with `--no-daemon` and a timeout.
+- **Open**: whether the 8 s deadline is the right requirement. It is a harness constant.
+
 ## Floor 2: two-floor under-construction building (2026-09-20)
 
 `construction_site.sdf` now continues past Floor 1 (`elevated_level`) with a second, 3.2 m higher storey. Full design, dimensions with

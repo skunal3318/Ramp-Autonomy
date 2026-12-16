@@ -1,0 +1,20 @@
+curved_loaded_mu045_r1: 1 stall latch(es), halt_count 1
+   false latch, SHORT DIP         moved 1.25 m in the 5 s before, 0.11 m in the 0.5 s after; means at latch [0.0474]; condition false again after 0.1 s
+curved_loaded_mu045_r2: 1 stall latch(es), halt_count 1
+   false latch, SHORT DIP         moved 1.25 m in the 5 s before, 0.10 m in the 0.5 s after; means at latch [0.0487]; condition false again after 0.1 s
+curved_loaded_mu045_r3: 0 stall latch(es), halt_count 0
+curved_loaded_normal_r1: 1 stall latch(es), halt_count 1
+   false latch, SHORT DIP         moved 1.25 m in the 5 s before, 0.10 m in the 0.5 s after; means at latch [0.0459]; condition false again after 0.1 s
+curved_loaded_normal_r2: 0 stall latch(es), halt_count 0
+curved_loaded_normal_r3: 0 stall latch(es), halt_count 0
+curved_unloaded_mu045_r1: 0 stall latch(es), halt_count 0
+curved_unloaded_mu045_r2: 1 stall latch(es), halt_count 1
+   false latch, SHORT DIP         moved 1.25 m in the 5 s before, 0.09 m in the 0.5 s after; means at latch [0.0482]; condition false again after 0.1 s
+curved_unloaded_mu045_r3: 1 stall latch(es), halt_count 1
+   false latch, SHORT DIP         moved 1.25 m in the 5 s before, 0.11 m in the 0.5 s after; means at latch [0.0464]; condition false again after 0.1 s
+curved_unloaded_normal_r1: 0 stall latch(es), halt_count 0
+curved_unloaded_normal_r2: 1 stall latch(es), halt_count 1
+   false latch, SHORT DIP         moved 1.25 m in the 5 s before, 0.11 m in the 0.5 s after; means at latch [0.049]; condition false again after 0.1 s
+curved_unloaded_normal_r3: 0 stall latch(es), halt_count 0
+
+6 latches: 6 false, 0 real, 0 unclear. Short dips: 6 of 6 false latches.

@@ -7,6 +7,11 @@ WS=${RAMP_WS:?}; P8=$WS/validation/phase8; D=$P8/stall_false_latch
 LABEL=${LABEL:-beamcount}; BASE=${BASE:-70}; L=$D/validate_logs; [ "$LABEL" = beamcount ] || L=$D/${LABEL}_logs
 GUARD="python3 $P8/harness/harness_guard.py"; SC=$P8/stall_detector_control; mkdir -p "$L"
 source /opt/ros/jazzy/setup.bash; source "$WS/install/setup.bash"
+# A hung ros2 daemon blocks every CLI call that goes through it (it cost one run 79 minutes).
+# Lifecycle queries here and in the scripts this calls skip the daemon and cannot wait forever.
+ROS2_BIN=$(command -v ros2); export ROS2_BIN
+ros2() { if [ "$1" = lifecycle ]; then timeout 30 "$ROS2_BIN" "$@" --no-daemon; else "$ROS2_BIN" "$@"; fi; }
+export -f ros2
 on_mains() { [ "$(cat /sys/class/power_supply/A*/online | head -1)" = 1 ]; }
 
 echo "### 1. real wedge on the unfixed geometry"

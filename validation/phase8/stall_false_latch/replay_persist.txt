@@ -1,0 +1,17 @@
+##### sessions recorded on the installed detector (either_*, abnew_*)
+18 sessions
+persist s   latches all/moving/justified  episodes latched  no longer latched   latency median / max s
+     0.00                     293/199/73                26                  0         4.98 / 5.29
+     0.25                     239/153/61                26                  0         5.27 / 6.04
+     0.50                     231/146/52                25                  1         5.45 / 6.24
+     1.00                      130/70/51                 7                 19         4.98 / 5.29
+     2.00                      125/66/50                 6                 20         4.98 / 5.00
+
+##### sessions recorded on the detector before it (final_*, new_*, abold_*)
+30 sessions
+persist s   latches all/moving/justified  episodes latched  no longer latched   latency median / max s
+     0.00                     360/308/24                36                  0         4.97 / 5.05
+     0.25                     323/261/22                36                  0         4.97 / 5.05
+     0.50                     302/240/22                36                  0         4.97 / 5.05
+     1.00                      132/97/22                32                  4         4.98 / 5.05
+     2.00                      132/97/22                32                  4         4.98 / 5.05

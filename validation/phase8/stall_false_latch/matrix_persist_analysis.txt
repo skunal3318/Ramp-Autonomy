@@ -1,0 +1,66 @@
+passes: pass1_logs, pass2_logs, pass3_logs
+
+=== sharp / normal / unloaded: median-HALT verdict PASS, completed 3/3 of the runs with a trace (3 runs in all)
+  pass1: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.03 m  travel 5.59 m  asc gt-odom -0.151 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  pass2: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.03 m  travel 5.74 m  asc gt-odom -0.151 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  pass3: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.04 m  travel 5.67 m  asc gt-odom -0.149 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  HALTs [0, 0, 0] median 0; worst verdict PASS
+
+=== sharp / normal / loaded: median-HALT verdict PASS, completed 3/3 of the runs with a trace (3 runs in all)
+  pass1: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.02 m  travel 5.72 m  asc gt-odom -0.153 m  min RTF 0.999  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  pass2: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.02 m  travel 5.77 m  asc gt-odom -0.155 m  min RTF 0.995  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  pass3: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.02 m  travel 5.65 m  asc gt-odom -0.155 m  min RTF 0.999  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  HALTs [0, 0, 0] median 0; worst verdict PASS
+
+=== sharp / 0.45 / loaded: median-HALT verdict PASS, completed 3/3 of the runs with a trace (3 runs in all)
+  pass1: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.02 m  travel 5.77 m  asc gt-odom -0.155 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  pass2: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.02 m  travel 5.72 m  asc gt-odom -0.156 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  pass3: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.02 m  travel 5.69 m  asc gt-odom -0.154 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  HALTs [0, 0, 0] median 0; worst verdict PASS
+
+=== curved / normal / unloaded: median-HALT verdict PASS, completed 3/3 of the runs with a trace (3 runs in all)
+  pass1: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.02 m  travel 5.67 m  asc gt-odom -0.140 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  pass2: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.01 m  travel 5.58 m  asc gt-odom -0.140 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  pass3: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.03 m  travel 5.80 m  asc gt-odom -0.140 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  HALTs [0, 0, 0] median 0; worst verdict PASS
+
+=== curved / 0.45 / unloaded: median-HALT verdict PASS, completed 3/3 of the runs with a trace (3 runs in all)
+  pass1: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.03 m  travel 5.58 m  asc gt-odom -0.140 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  pass2: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.01 m  travel 5.79 m  asc gt-odom -0.140 m  min RTF 0.998  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  pass3: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.02 m  travel 5.78 m  asc gt-odom -0.139 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  HALTs [0, 0, 0] median 0; worst verdict PASS
+
+=== curved / normal / loaded: median-HALT verdict PASS, completed 3/3 of the runs with a trace (3 runs in all)
+  pass1: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.02 m  travel 5.73 m  asc gt-odom -0.141 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  pass2: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.02 m  travel 5.76 m  asc gt-odom -0.141 m  min RTF 0.999  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  pass3: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.02 m  travel 5.64 m  asc gt-odom -0.141 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  HALTs [0, 0, 0] median 0; worst verdict PASS
+
+=== curved / 0.45 / loaded: median-HALT verdict PASS, completed 3/3 of the runs with a trace (3 runs in all)
+  pass1: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.02 m  travel 5.75 m  asc gt-odom -0.141 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  pass2: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.02 m  travel 5.64 m  asc gt-odom -0.142 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  pass3: PASS     ascent PASS descent PASS gt PASS  HALTs 0  max|y| 0.02 m  travel 5.79 m  asc gt-odom -0.141 m  min RTF 1.0  starved False  lost []
+         ASCENT > TRANSITION > EXIT > DESCENT
+  HALTs [0, 0, 0] median 0; worst verdict PASS
+
+all cells: 21/21 completions, counted on the runs with a ground-truth trace

@@ -1,0 +1,24 @@
+
+################ detector: persist ################
+NORMAL sessions (n=6): every latch is scored against ground truth
+  session                             leg3 s  ok  latches  false  leg3 latches  leg3 false  leg3 stalled s
+  persist_normal_loaded_131.npz          119   T        8      8             4           4              35
+  persist_normal_loaded_133.npz          131   T       11     11             7           7              41
+  persist_normal_loaded_135.npz          120   T        9      9             5           5              32
+  persist_normal_unloaded_132.npz        109   T        8      8             4           4              25
+  persist_normal_unloaded_134.npz        127   T        9      9             5           5              40
+  persist_normal_unloaded_136.npz        109   T        8      8             4           4              25
+  mean leg-3 duration (s)                     119.2  (sd 9.1)
+  mean latches / session                        8.8  (sd 1.2)
+  mean FALSE latches / session                  8.8  (sd 1.2)
+  mean FALSE latches in leg 3 / session         4.8  (sd 1.2)
+  mean seconds stall-latched in leg 3          32.9  (sd 7.1)
+  fraction of leg-3 time spent stall-latched: 27.6%   completed: 6/6
+  FALSE latches by phase / motion type (all sessions): leg1 straight: 6, leg2 straight: 18, leg3-descent straight: 14, leg3-platform straight: 15
+  (skipping STARVED session data/persist_freeze_loaded_141.npz)
+FREEZE sessions (n=5); positive control = commanded-and-blocked episodes (ground truth)
+  event           detected/scorable    95% Wilson CI   latency s (median / max)
+  straight_raw            5/5           57-100%                  5.5 / 5.5   (spawn failures 0)
+  arc                     6/6           61-100%                  5.5 / 9.1   (spawn failures 0)
+  taper                   5/5           57-100%                  5.5 / 5.6   (spawn failures 0)
+  ALL                    16/16          81-100%      justified latches total: 41
