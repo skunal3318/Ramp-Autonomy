@@ -25,8 +25,10 @@ meaningful roll component during a clean traverse.
 
 `cmd_vel_watchdog_node.py` is the sole publisher of the robot's real actuation topic, and if it stops running, the robot holds its last command
 rather than stopping. Detection exists in the test harness only: `harness_guard.py` notices the node dying within 0.5 s and voids the trial.
-Nothing stops the robot, and an ordinary launch has no monitor at all. The remedy, a command timeout at the consumer, is discussed in
-[#4](https://github.com/skunal3318/Ramp-Autonomy/issues/4) and is not built.
+Nothing stops the robot, and an ordinary launch has no monitor at all. The remedy is a command timeout at the consumer. Upstream now
+has one: DiffDrive's `<max_command_age>` ([gz-sim #4339](https://github.com/gazebosim/gz-sim/pull/4339), merged 2026-12-22). Once it reaches a
+Harmonic release, the work in [#4](https://github.com/skunal3318/Ramp-Autonomy/issues/4) is to set it in the robot description and show by
+test that the robot stops when the watchdog is killed. Not done yet.
 
 ## Pinning down the practical friction floor
 

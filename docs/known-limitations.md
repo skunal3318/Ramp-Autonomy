@@ -152,9 +152,11 @@ Not open questions - documented properties of this project as scoped, with no pl
   entry in `harness_guard.py`'s `REQUIRED_NODES`, so a guarded trial that loses it is marked not-a-result and `verify()` exits 4. That check
   used to share a loop with the RTF sampler, which blocks 4 s in `measure_rtf` and then waits 20 s, so a death went unnoticed for up to about
   24 s; it now runs on its own 0.5 s clock (measured at 0.04 s on a death, worst case 0.5 s). Two gaps remain: nothing acts on the detection,
-  and an ordinary `ros2 launch` outside the harness has no monitor at all. The fix at the right layer is a `command_timeout` on the DiffDrive
-  plugin, requested as [gz-sim #4305](https://github.com/gazebosim/gz-sim/issues/4305); the approach for the simulation side is argued in
-  [#4](https://github.com/skunal3318/Ramp-Autonomy/issues/4).
+  and an ordinary `ros2 launch` outside the harness has no monitor at all. The fix at the right layer is a command timeout on the DiffDrive
+  plugin, requested as [gz-sim #4305](https://github.com/gazebosim/gz-sim/issues/4305). It was merged upstream on 2026-12-22 as
+  `<max_command_age>` ([gz-sim #4339](https://github.com/gazebosim/gz-sim/pull/4339)), off by default and marked for backport to Harmonic.
+  It is not in a Harmonic release yet, so it is not used or tested here; [#4](https://github.com/skunal3318/Ramp-Autonomy/issues/4) stays
+  open until it is.
 - **`/cmd_vel_scale` (from `state_machine_node.py`) has no consumer.** The MPPI profile switch provides an equivalent, planner-enforced speed
   limit per state, so this may be redundant rather than needing its own wiring - an open question for whenever planning work resumes, not a gap
   in what exists today.
