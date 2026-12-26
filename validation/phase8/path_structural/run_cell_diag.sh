@@ -10,7 +10,7 @@ GUARD="python3 $WS/validation/phase8/harness/harness_guard.py"
 LOGDIR=${LOGDIR:-$WS/validation/phase8/curved_unloaded_repeat_logs}
 N=${1:-5}
 mkdir -p "$LOGDIR"
-source /opt/ros/jazzy/setup.bash; cd "$WS"; source install/setup.bash
+source /opt/ros/jazzy/setup.bash; cd "$WS" || exit 1; source install/setup.bash
 abort() { echo "!! RUN STOPPED BY HARNESS GUARD: $1"; $GUARD cleanup >/dev/null 2>&1; exit "${2:-2}"; }
 launch() { setsid nohup ros2 launch ramp_autonomy_bringup ramp_autonomy_bringup.launch.py world:=${WORLD:-curved} payload_mass:=${MASS:-0.0} payload_cg_offset:=${CG:-0.0} headless:=true > "$1" 2>&1 < /dev/null & disown; }
 for i in $(seq 1 $N); do

@@ -37,9 +37,9 @@ run() {   # name payload_mass payload_cg cmd...
   done
   echo "$name NOT COMPLETED"; return 1
 }
-cd $CS
+cd "$CS" || exit 1
 run roundtrip_floor2world_loaded   100.0 0.1 python3 arc_turn_followpath_test_ekf.py $H/roundtrip_floor2world_loaded.csv
 run roundtrip_floor2world_unloaded 0.0   0.0 python3 arc_turn_followpath_test_ekf.py $H/roundtrip_floor2world_unloaded.csv
-cd $H
+cd "$H" || exit 1
 run ramp2_traversal                0.0   0.0 python3 ramp2_traversal_test.py $H/ramp2_traversal.csv
 echo "FLOOR2 VERIFICATION COMPLETE"

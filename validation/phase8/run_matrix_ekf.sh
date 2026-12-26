@@ -6,7 +6,7 @@ LOGDIR=$WS/validation/phase8/matrix_ekf_groundtruth_logs
 mkdir -p "$LOGDIR"
 
 source /opt/ros/jazzy/setup.bash
-cd "$WS"
+cd "$WS" || exit 1
 source install/setup.bash
 
 kill_stale() {

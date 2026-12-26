@@ -23,7 +23,7 @@ for i in $(seq 1 60); do
 done
 grep -q "Managed nodes are active" "$LOG" || { echo "!! $TAG never became active"; $GUARD cleanup; exit 2; }
 sleep 5
-cd $HERE
+cd "$HERE" || exit 1
 python3 freeze_session.py $MODE $PAYLOAD $ID $HERE/data/$TAG $CLEAR 0.30 20 $EVENTS > data/session_${TAG}.log 2>&1
 RC=$?
 echo "session $TAG exit=$RC"

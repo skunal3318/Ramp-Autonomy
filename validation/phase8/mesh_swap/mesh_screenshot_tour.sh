@@ -48,7 +48,7 @@ shoot gate_closeup -1.5 -3.0 1.3 1.0 0.0 0.4
 # correctly refuse to run here. Raw cmd_vel forward drive instead (bypasses Nav2/MPPI, not the safety stack - state machine/stability monitor/stall
 # detector/watchdog are all still live), ONE long-running command spanning gate -> laydown -> up ramp 1 -> onto the elevated site, sim-time budgeted (wall-clock
 # duration divided by the observed ~0.65 RTF) so it reliably reaches both checkpoints even at reduced real-time factor.
-cd $WS/validation/phase8/mesh_swap
+cd "$WS/validation/phase8/mesh_swap" || exit 1
 python3 simple_drive.py 0.35 300 > $OUT/rt_driver.log 2>&1 &
 DRIVER=$!
 

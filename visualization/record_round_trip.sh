@@ -37,7 +37,7 @@ nice -n 10 timeout --signal=INT 3000 gst-launch-1.0 -e ximagesrc xid=$XID use-da
     ! x264enc speed-preset=ultrafast bitrate=3000 key-int-max=40 ! h264parse ! mp4mux ! filesink location=$OUT/round_trip_${PAYLOAD}_raw.mp4 > $D/gst_record.log 2>&1 & GST=$!
 sleep 1
 echo "RECORDING round trip ($PAYLOAD): video start epoch $VSTART"
-cd $WS/validation/phase8/construction_site_descent
+cd "$WS/validation/phase8/construction_site_descent" || exit 1
 python3 arc_turn_followpath_test_ekf.py $D/roundtrip.csv 2>&1 | tee $D/roundtrip.log | grep -E "leg [0-9]|goal-verification|TRAVERSAL RESULT|aborted|HALT events|final gz|HARNESS"
 sleep 6
 kill -INT $GST; kill -INT $BAG; kill -INT $GT; sleep 10; kill $MON 2>/dev/null; wait $MON 2>/dev/null

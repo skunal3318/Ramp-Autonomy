@@ -14,7 +14,7 @@ for attempt in 1 2 3; do
   for i in $(seq 1 10); do $GUARD verify > $OUTDIR/${NAME}_verify.txt 2>&1 && break; sleep 5; done
   $GUARD verify >> $OUTDIR/${NAME}_verify.txt 2>&1 || { echo "verify failed (attempt $attempt): $(tail -1 $OUTDIR/${NAME}_verify.txt)"; $GUARD cleanup; sleep 30; continue; }
   $GUARD monitor $OUTDIR/${NAME}_health.json 300 & MON=$!
-  cd ${RAMP_WS:?}/validation/phase8/mesh_swap/cargo_demo
+  cd "${RAMP_WS:?}/validation/phase8/mesh_swap/cargo_demo" || exit 1
   python3 contact_diag_run.py $OUTDIR/${NAME}.csv $OUTDIR/${NAME}_payload.csv $OUTDIR/${NAME}_contact.csv --from-top --no-rtf-gate > $OUTDIR/${NAME}.log 2>&1
   RC=$?
   echo "exit=$RC (attempt $attempt)"

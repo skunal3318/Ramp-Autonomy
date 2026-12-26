@@ -41,7 +41,7 @@ nice -n 10 timeout --signal=INT 900 gst-launch-1.0 -e ximagesrc xid=$XID use-dam
     ! x264enc speed-preset=ultrafast bitrate=3000 key-int-max=40 ! h264parse ! mp4mux ! filesink location=$OUT/cargo_${MODE}_raw.mp4 > $D/gst_record.log 2>&1 & GST=$!
 sleep 1
 echo "RECORDING cargo demo (cargo_mode=$MODE): video start epoch $VSTART"
-cd $WS/validation/phase8/mesh_swap/cargo_demo
+cd "$WS/validation/phase8/mesh_swap/cargo_demo" || exit 1
 python3 cargo_descent_demo.py $D/demo.csv $D/payload_gt.csv --from-top --no-rtf-gate 2>&1 | tee $D/demo.log | grep -E "leg [0-9]|CARGO DEMO RESULT|ascent_verified|leg_check|descent leg ok|HALT events|margin|slip|pitch|lateral|HARNESS|NO_RTF_GATE"
 sleep 4
 kill -INT $GST; sleep 8; kill $MON 2>/dev/null; wait $MON 2>/dev/null

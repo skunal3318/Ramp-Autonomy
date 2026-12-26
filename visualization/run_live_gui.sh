@@ -29,7 +29,7 @@ for i in $(seq 1 24); do $GUARD verify > /dev/null 2>&1 && break; sleep 5; done
 $GUARD verify || exit 2
 echo "Gazebo GUI is up (camera follows ramp_robot). Payload: $PAYLOAD."
 if [ $TRIP -eq 1 ]; then
-  cd $WS/validation/phase8/construction_site_descent
+  cd "$WS/validation/phase8/construction_site_descent" || exit 1
   python3 arc_turn_followpath_test_ekf.py $PWD/roundtrip_live_gui_${PAYLOAD}.csv 2>&1 | tee roundtrip_live_gui_${PAYLOAD}.log | grep -E "leg [0-9]|goal-verification|TRAVERSAL RESULT|aborted|HALT events|final gz|HARNESS"
 else
   echo "World left running. Stop it with: python3 $WS/validation/phase8/harness/harness_guard.py cleanup"

@@ -19,7 +19,7 @@ LOGDIR=${LOGDIR:-$WS/validation/phase8/matrix_regression_cleanhost_logs}
 mkdir -p "$LOGDIR"
 
 source /opt/ros/jazzy/setup.bash
-cd "$WS"
+cd "$WS" || exit 1
 source install/setup.bash
 
 abort() {

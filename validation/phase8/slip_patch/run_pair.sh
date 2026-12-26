@@ -19,7 +19,7 @@ SPAWN_X=9.0
 SPAWN_Z=1.23
 
 source /opt/ros/jazzy/setup.bash
-cd "$WS"
+cd "$WS" || exit 1
 source install/setup.bash
 
 # The world is generated into src/; the launch resolves from install/share,
