@@ -44,7 +44,7 @@ def generate_launch_description():
 
     world_arg = DeclareLaunchArgument(
         'world', default_value='sharp',
-        description="Ramp world variant: 'sharp' or 'curved'"
+        description="Ramp world: 'sharp', 'curved' or 'construction_site'"
     )
     payload_mass_arg = DeclareLaunchArgument(
         'payload_mass', default_value='0.0',
@@ -72,7 +72,7 @@ def generate_launch_description():
                     "dynamics/collision/friction change."
     )
     spawn_x_arg = DeclareLaunchArgument('spawn_x', default_value='1.0', description='Robot spawn x (default: the gate, as in every validated run)')
-    spawn_y_arg = DeclareLaunchArgument('spawn_y', default_value='0.0')
+    spawn_y_arg = DeclareLaunchArgument('spawn_y', default_value='0.0', description='Robot spawn y')
     spawn_z_arg = DeclareLaunchArgument('spawn_z', default_value='0.23', description='Robot spawn z (0.23 = on Zone A/gate ground; 6.68 on Floor 2)')
     headless_arg = DeclareLaunchArgument(
         'headless', default_value='false',

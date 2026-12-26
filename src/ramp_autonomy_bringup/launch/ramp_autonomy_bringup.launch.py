@@ -42,18 +42,25 @@ def generate_launch_description():
     nav2_params_file = os.path.join(nav_pkg, 'config', 'nav2_params.yaml')
     ekf_params_file = os.path.join(nav_pkg, 'config', 'ekf.yaml')
 
-    world_arg = DeclareLaunchArgument('world', default_value='sharp')
-    payload_mass_arg = DeclareLaunchArgument('payload_mass', default_value='0.0')
-    payload_cg_offset_arg = DeclareLaunchArgument('payload_cg_offset', default_value='0.0')
-    detachable_payload_arg = DeclareLaunchArgument('detachable_payload', default_value='false')
+    world_arg = DeclareLaunchArgument('world', default_value='sharp',
+        description="Ramp world: 'sharp', 'curved' or 'construction_site'")
+    payload_mass_arg = DeclareLaunchArgument('payload_mass', default_value='0.0',
+        description='Payload mass in kg (0.0 = unloaded run)')
+    payload_cg_offset_arg = DeclareLaunchArgument('payload_cg_offset', default_value='0.0',
+        description='Forward/back CG offset of the payload from base_link origin, in metres')
+    detachable_payload_arg = DeclareLaunchArgument('detachable_payload', default_value='false',
+        description="'true' = payload is a separate model on a DetachableJoint (delivery session); only with payload_mass > 0")
     cargo_mode_arg = DeclareLaunchArgument(
         'cargo_mode', default_value='secured',
         description="'secured' (default, unaffected by this arg) or 'loose' (unsecured-cargo physics DEMO, opt-in - see robot.urdf.xacro's own arg comment "
                     "and docs/construction_site_design.md 'Unsecured cargo demo mode'). Passed through to ramp_world.launch.py and the robot_description xacro."
     )
-    spawn_x_arg = DeclareLaunchArgument('spawn_x', default_value='1.0')
-    spawn_y_arg = DeclareLaunchArgument('spawn_y', default_value='0.0')
-    spawn_z_arg = DeclareLaunchArgument('spawn_z', default_value='0.23')
+    spawn_x_arg = DeclareLaunchArgument('spawn_x', default_value='1.0',
+        description='Robot spawn x (default: the gate, as in every validated run)')
+    spawn_y_arg = DeclareLaunchArgument('spawn_y', default_value='0.0',
+        description='Robot spawn y')
+    spawn_z_arg = DeclareLaunchArgument('spawn_z', default_value='0.23',
+        description='Robot spawn z')
     headless_arg = DeclareLaunchArgument(
         'headless', default_value='false',
         description='Passed through to ramp_world.launch.py - see its own description.'
