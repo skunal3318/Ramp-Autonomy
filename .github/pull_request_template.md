@@ -24,6 +24,7 @@ clicked the links", "ran the validator", "launched it and the config loaded" are
      metadata, tooling or CI change - leave those unticked and say so, it is not a failed review. -->
 
 - [ ] `colcon build --symlink-install` completes with no new warnings from the packages I touched
+- [ ] The fast tests pass (commands in `CONTRIBUTING.md`)
 - [ ] I verified behaviour against Gazebo ground truth, not FSM state alone, and said how above
 - [ ] No raw run data (rosbags, per-topic traces, screen recordings) is included in this PR
 - [ ] If I changed world geometry, I changed the generator rather than the generated block in `construction_site.sdf`

@@ -45,15 +45,21 @@ base, which produces a PR that only you can see - if it does not appear in
 ## Before you open a pull request
 
 1. **Build cleanly.** `colcon build --symlink-install` with no new warnings from the packages you touched.
-2. **Say how you verified it.** This is the one thing that matters most here. "The FSM reaches EXIT" is not verification - the FSM reporting
+2. **Run the fast tests.** They need no simulator and take a few seconds; CI runs the same ones.
+   ```bash
+   (cd src/ramp_autonomy_control && python3 -m pytest test -q)
+   python3 -m unittest validation/test_usage_messages.py validation/test_plot_validation_run.py \
+       validation/test_detect_world.py validation/test_harness_liveness.py
+   ```
+3. **Say how you verified it.** This is the one thing that matters most here. "The FSM reaches EXIT" is not verification - the FSM reporting
    its own state is exactly the failure mode [`docs/retrospective.md`](docs/retrospective.md) documents twice. Verify against Gazebo ground
    truth, and say which run you looked at.
-3. **Keep raw run data out of the commit.** The suite writes rosbags, per-topic traces and screen recordings; `.gitignore` already excludes
+4. **Keep raw run data out of the commit.** The suite writes rosbags, per-topic traces and screen recordings; `.gitignore` already excludes
    them. Commit the analysis and the write-up, not the several GB that produced it. If a result needs a large artifact to be believable,
    mention it in the PR and it can go on a release instead.
-4. **Match the surrounding style.** Python follows PEP 8 at the loose end; the existing code favours short modules with a docstring at the top
+5. **Match the surrounding style.** Python follows PEP 8 at the loose end; the existing code favours short modules with a docstring at the top
    stating what the file is for. C++ critic plugins follow the `nav2_mppi_controller` conventions they plug into.
-5. **One concern per PR.** A geometry fix and a controller retune are two PRs.
+6. **One concern per PR.** A geometry fix and a controller retune are two PRs.
 
 ## Tools, and what verification means here
 
